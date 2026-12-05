@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d0743c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>さんすう 文章題の考え方</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1f2328;--sub:#5d6670;--line:#e3e0d8;--accent:#5f8f6b;--good:#1f8a4c;--bad:#c8463d;--warm:#e08a1e;--chip:#eef3fd}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:8px;margin-bottom:8px;min-height:40px}
+header h1{font-size:17px;margin:0;flex:1}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 14px;min-height:46px;-webkit-tap-highlight-color:transparent}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+button.ghost{background:transparent;border:none;color:var(--accent);padding:6px 8px;min-height:36px}
+button:disabled{opacity:.45}
+.big{width:100%;font-size:18px;padding:16px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.muted{color:var(--sub);font-size:13px}
+.hello{font-size:22px;font-weight:700;margin:6px 0 4px}
+.mood{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mood button{padding:20px 8px;font-size:18px;font-weight:700}
+.mood button span{display:block;font-size:34px;line-height:1.2}
+.cheer{background:#fff8ec;border:1px solid #f0dcb8;border-radius:14px;padding:14px;font-size:17px;margin:12px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--chip);border-radius:12px;padding:10px 12px}
+.stat b{font-size:22px;display:block}
+.bar{height:8px;background:#e8e6df;border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.plan{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pill{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:14px}
+.pill.off{background:#eee;color:#999;text-decoration:line-through}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+.spk{border:none;background:var(--chip);color:var(--accent);border-radius:50%;width:38px;height:38px;min-height:38px;padding:0;font-size:17px;line-height:38px;flex:none}
+.spk.sm{width:32px;height:32px;min-height:32px;line-height:32px;font-size:14px}
+.sent{font-size:19px;line-height:1.7;margin:4px 0}
+.sent u{text-decoration:none;border-bottom:3px solid var(--warm);font-weight:700;padding:0 2px}
+.sent .ph{background:#e3efff;border-radius:4px;padding:0 1px}
+.phbox{background:#eef5ff;border:1px solid #c9dcf7;border-radius:12px;padding:12px;margin-top:12px}
+.phbox h3{font-size:14px;margin:0 0 8px;color:#1f5fa8}
+.phq{font-size:16px;margin-bottom:8px}.phq b{background:#e3efff;border-radius:4px;padding:0 3px}
+.phans{margin-top:8px}.phans .pk{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:#1f5fa8}
+.prompt{font-size:14px;color:var(--sub);margin:8px 0 12px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;font-size:17px;padding:14px}
+.usepts{margin-top:6px;padding:6px 8px;font-size:13px;border-radius:10px}
+.ptin{font-size:28px;width:7em;padding:8px;border:1px solid #ccc;border-radius:10px;text-align:right}
+.opts button.unk{text-align:center;color:var(--sub);border-style:dashed}
+.opts button.ok{border-color:var(--good);background:#e9f6ee}
+.opts button.ng{border-color:var(--bad);background:#fbeceb}
+.verdict{font-size:20px;font-weight:700;margin:2px 0}
+.verdict.ok{color:var(--good)}.verdict.ng{color:var(--bad)}
+.word{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700;flex-wrap:wrap}
+.word .pos{font-size:13px;font-weight:400;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.mean{font-size:18px;margin:2px 0 8px}
+.trans{background:#f3f2ee;border-radius:12px;padding:10px;margin-top:8px;font-size:15px}
+.ety{background:#fff8ec;border:1px solid #f0dcb8;border-radius:12px;padding:12px;margin-top:12px}
+.ety h3,.rel h3{font-size:14px;margin:0 0 8px;color:#8a5a12}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.part{background:#fff;border:1px solid #f0dcb8;border-radius:8px;padding:4px 8px;font-size:14px}
+.part b{color:#b8650f;font-family:ui-monospace,Menlo,monospace}
+.rel{background:var(--chip);border-radius:12px;padding:12px;margin-top:10px}
+.rel h3{color:#2a4f9a}
+.relrow{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #dce5f7;flex-wrap:wrap}
+.relrow:first-of-type{border-top:none}
+.relrow .rw{font-weight:700;font-size:17px;min-width:96px}
+.relrow .rw mark{background:#ffe3b3;border-radius:3px;padding:0 1px}
+.row{display:flex;align-items:center;gap:8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--sub)}
+.dots{display:flex;gap:3px;flex-wrap:wrap}
+.dots i{width:9px;height:9px;border-radius:50%;background:#ddd}
+.dots i.ok{background:var(--good)}
+.check{display:grid;gap:8px}
+.checkitem{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}
+.checkitem.known{background:#eef7f1;border-color:var(--good)}
+.checkitem .cw{flex:1;font-size:18px;font-weight:600}
+.checkitem button.tg{font-size:13px;padding:6px 10px;min-height:36px}
+.ladder{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.ladder div{border-radius:8px;background:#f1efe9;text-align:center;font-size:11px;padding:4px 0;line-height:1.3}
+.ladder div b{display:block;font-size:14px}
+.ladder div.bonus{background:#fde7c8}
+.ladder div.done{background:#dff0e6}
+.ladder div.today{outline:2px solid var(--accent)}
+.clear{text-align:center}
+.partner{display:flex;align-items:center;gap:12px}
+.partner .pm{width:120px;flex:none}
+.partner .pi{flex:1}
+.partner .pt{font-size:18px;font-weight:700}
+.pm svg,.evo svg{width:100%;height:auto;display:block}
+.evo{max-width:320px;margin:0 auto}
+.clear .em{font-size:54px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;max-width:90%;z-index:9}
+.toast.show{opacity:1}
+textarea{width:100%;min-height:110px;font:13px ui-monospace,Menlo,monospace;border-radius:10px;border:1px solid var(--line);padding:8px}
+.list li{margin:4px 0}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+:root{--accent:#5f8f6b;--chip:#eef4ec}
+body,html{background:#f7f3ec}
+button.primary{background:#5f8f6b;border-color:#5f8f6b}
+.letter{font-size:96px;font-weight:800;color:#c2453a;line-height:1.1;font-family:"Comic Sans MS","Chalkboard SE",sans-serif}
+.phw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.phbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px}
+.phbtn .pe{font-size:40px;line-height:1}.phbtn b{font-size:18px}.fl{color:#c2453a;font-size:22px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.pic{font-size:52px;padding:14px 4px;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.pic small{font-size:15px;color:var(--sub)}
+.pic.ok{border-color:var(--good);background:#e9f6ee}.pic.ng{border-color:var(--bad);background:#fbeceb}
+.qword{display:flex;align-items:center;gap:10px;font-size:30px;font-weight:800;justify-content:center;margin:4px 0}
+.ctx{display:flex;align-items:center;gap:8px;background:#f3f2ee;border-radius:10px;padding:8px 10px;font-size:16px;margin:6px 0}
+.unk{width:100%;margin-top:10px;color:var(--sub);border-style:dashed}
+.book{background:#fffdf8;border:2px solid #e8dcc4}
+.scene{font-size:84px;text-align:center;line-height:1.2;min-height:120px;display:flex;align-items:center;justify-content:center;letter-spacing:4px}
+.scene.sm{font-size:22px;min-height:0;display:inline;letter-spacing:0}
+.line{font-size:26px;line-height:1.6;text-align:center;font-weight:600;margin:10px 4px;font-family:"Comic Sans MS","Chalkboard SE","Hiragino Sans",sans-serif}
+.tok{cursor:pointer;border-radius:6px;padding:0 2px}.tok:active{background:#ffe7a8}
+.bigemo{font-size:38px}
+.shelf{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin-top:6px;padding:8px 12px}
+.shelf.done{background:#eef6ec}.shelf.now{border-color:var(--accent);border-width:2px}
+.lvh{font-weight:700;color:#6b5a4e;margin-top:12px;font-size:14px}
+.minis{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.minis span{background:var(--chip);border-radius:999px;padding:4px 10px}
+.namein{width:100%;font-size:18px;padding:12px;border-radius:12px;border:1px solid var(--line);margin-top:12px}
+.hh{display:inline-block;vertical-align:bottom;margin:0 .04em}.fit{display:inline-flex;align-items:flex-end;justify-content:center;flex-wrap:nowrap;line-height:1.1}
+.pcol{display:flex;flex-direction:column;align-items:center;gap:6px}.pcol .pic{width:100%}
+.pic small b{font-size:18px;color:var(--ink)}
+.letters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.lt{font-size:44px;font-weight:800;padding:10px 0;font-family:"Comic Sans MS","Chalkboard SE",sans-serif}
+.lt.ok{border-color:var(--good);background:#e9f6ee}.lt.ng{border-color:var(--bad);background:#fbeceb}
+.steps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.steps span{font-size:12px;border-radius:999px;padding:3px 10px;background:#eee;color:#999}
+.steps span.on{background:var(--accent);color:#fff;font-weight:700}.steps span.ok{background:#dcebd9;color:#3d6b45}
+.rec{text-align:center;margin-top:8px}
+.recing{background:#fbeceb;border-color:var(--bad);color:var(--bad);font-weight:700;width:100%}
+.boost{display:inline-block;background:#fff1c9;color:#8a5a12;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;margin-left:6px}
+.gift{background:#fff6e0;border:1px solid #f0d58a;border-radius:12px;padding:8px;margin-top:8px;font-weight:700}
+.items{font-size:20px;letter-spacing:2px;margin-top:4px}
+.items.big{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;letter-spacing:0;font-size:26px;margin:8px 0}
+.items.big span{text-align:center;background:#f6f1e6;border-radius:10px;padding:4px 0;line-height:1.2}
+.items.big span.not{color:#c9bfae}.items.big small{display:block;font-size:11px;color:var(--sub)}
+.streak{font-size:16px;margin:4px 0}.streak b{font-size:26px}
+:root{--accent:#d0743c;--chip:#fbefe6}
+body,html{background:#f8f3ea}
+button.primary{background:#d0743c;border-color:#d0743c}
+.bar i{background:#d0743c}
+.bar.thin{height:5px;margin:0 0 4px}
+.fig{width:100%;height:auto;display:block}
+.figbox{margin:10px 0 2px;background:#fffdf8;border:1px solid #efe5d3;border-radius:12px;padding:6px}
+.txt{font-size:17px;line-height:1.75}
+.qtxt{font-size:18px;line-height:1.7;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px;text-align:center}
+.two span{background:var(--chip);border-radius:12px;padding:10px;font-size:15px}
+.rulebox{background:#fff4d6;border:2px solid #e8c25a;border-radius:14px;padding:14px;font-size:19px;font-weight:700;text-align:center;line-height:1.7;margin-bottom:10px}
+.steps3{display:grid;gap:8px;margin-top:10px}
+.steps3 div{background:#eef4fb;border-left:5px solid #3d85c6;border-radius:8px;padding:8px 12px;font-size:16px}
+.steps3 span{font-size:13px;color:var(--sub)}
+.cnt{text-align:center;font-size:16px;margin-top:6px}.cnt b{font-size:26px;color:#d0743c}
+.tp{cursor:pointer}
+.tapn{fill:#fff;paint-order:stroke;stroke:#2b5d2f;stroke-width:2px;pointer-events:none}
+.tapn.g{fill:#3d85c6;stroke:#fff;stroke-width:3px}
+.tapped circle{stroke:#e0a020;stroke-width:3}
+.prob{background:#fffaf0;border:2px solid #f0dcb8}
+.ptag{display:inline-block;background:#d0743c;color:#fff;border-radius:6px;padding:0 8px;font-size:13px;font-weight:700;margin-bottom:4px}
+.gstep{border-left:5px solid #3d85c6}
+.gq{font-weight:700;font-size:17px;margin-bottom:8px}
+.numrow{display:flex;align-items:center;gap:8px;margin-top:10px}
+.numin{font-size:26px;width:5.2em;padding:6px 10px;border:2px solid #ccc;border-radius:10px;text-align:right}
+.numin.oki{border-color:var(--good);background:#e9f6ee}.numin.ngi{border-color:var(--bad)}
+.numrow .unit{font-size:18px;font-weight:700}
+.numrow button{margin-left:auto}
+.opts{margin-top:10px}
+.hint{background:#eef4fb;border-radius:10px;padding:10px;margin-top:6px;font-size:15px}
+.exp{background:#fff8ec;border:1px solid #f0dcb8;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:16px;line-height:1.7}
+.okline{color:#1f6f3f;font-weight:700;font-size:16px;margin-top:4px}
+.card.done{text-align:center;background:#eef7f1;border-color:#9fd3b2}
+.gtable{display:grid;gap:4px}
+.gt{display:flex;align-items:center;gap:6px}.gtf{flex:1}.gtn{width:62px;font-size:13px;text-align:center;line-height:1.5}.gtn b{font-size:17px;color:#d0743c}
+.ttl{font-weight:700;font-size:17px;margin-bottom:6px}
+.sumrow{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0}.sumrow>div:first-child{flex:1.3}.sumrow>div:last-child{flex:1;font-size:15px}
+.shelf.dis{opacity:.55;display:flex;gap:10px;padding:6px 12px}
+.unit .un{font-weight:700;margin-top:6px;display:flex;align-items:center;justify-content:space-between}
+button.ghost.sm{font-size:13px;min-height:30px}
+.gain{font-size:30px;font-weight:800;color:#d0743c}
+.gotitem{background:#fff4d6;border-radius:10px;padding:8px;margin-top:8px;font-weight:700}
+.chdots{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.chdots span{width:30px;height:30px;border-radius:50%;background:#f1ebe0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#8a7d6b}
+.chdots span.self,.chdots span.sim{background:#eaf5ec}.chdots span.fail{background:#fdeee0}
+.note{background:#eef4fb;border-color:#c9dcf7;font-size:16px}
+.gstep.ok{border-left-color:var(--good);padding:10px 16px}.gstep.miss{border-left-color:#e0a020;padding:10px 16px}
+.gstep.ok .gq,.gstep.miss .gq{font-size:14px;margin-bottom:2px;color:var(--sub)}
+.gstep.now{border-left-color:#d0743c;border-width:1px 1px 1px 5px}
+.backtag{background:#fff4d6;border:1px solid #e8c25a;border-radius:10px;padding:6px 12px;font-weight:700;margin-bottom:4px}
+</style></head>
+<body><div class="wrap" id="app"></div><div class="toast" id="toast"></div>
+<script>
+/* ===== 図（SVG） ===== */
+const PAL=['#e07a5f','#3d85c6','#e0a020','#8e6cc2','#3fa77a','#d36b9c','#7aa33b','#c98b3a','#5b8fd9'];
+const GRAY='#b9b4aa', GREEN='#4f9d5d', INK2='#3b3330';
+function svgWrap(w,h,inner){ return `<svg class="fig" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>` }
+function treeSvg(x,y,o){ o=o||{}; const c=o.color||GREEN;
+  const tap=o.tap?` class="tp" data-k="tree" data-x="${x}" data-y="${y-14}" onclick="APP.tap(this)"`:'';
+  let s=`<g${tap}><rect x="${x-3}" y="${y-8}" width="6" height="12" fill="#8a6a4a"/><circle cx="${x}" cy="${y-16}" r="12" fill="${c}" stroke="${INK2}" stroke-width="1.5"/>`;
+  if(o.star) s+=`<text x="${x}" y="${y-36}" text-anchor="middle" font-size="13">⭐</text>`;
+  if(o.mark) s+=`<circle cx="${x}" cy="${y-16}" r="17" fill="none" stroke="#e0a020" stroke-width="3" stroke-dasharray="4 3"/>`;
+  if(o.tap) s+=`<rect x="${x-16}" y="${y-32}" width="32" height="38" fill="transparent"/>`;
+  return s+'</g>' }
+function noTree(x,y){ return `<g opacity=".55"><circle cx="${x}" cy="${y-16}" r="10" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${x}" y="${y-11}" text-anchor="middle" font-size="13" fill="#c8463d">✕</text></g>` }
+function pole(x,y){ return `<rect x="${x-4}" y="${y-38}" width="8" height="42" rx="2" fill="#9aa3ad" stroke="${INK2}" stroke-width="1.2"/><text x="${x}" y="${y-42}" text-anchor="middle" font-size="9" fill="#555">柱</text>` }
+
+/* まっすぐな道。o.g＝間の数、o.ends＝'both'|'none'|'left'、o.len＝間の長さの文字、o.total＝全体の長さの文字
+   o.tap＝'tree'|'gap'、o.pair＝ペアの色分け、o.poles＝両はしに柱、o.word＝木の代わりのことば */
+function lineFig(o){
+  const g=o.g, W=340, top=o.total?36:6, gy=top+46, H=gy+(o.pair?58:o.len?40:30), x0=36, x1=304, dx=(x1-x0)/g;
+  const X=i=>x0+i*dx; let s='';
+  if(o.total){ s+=`<line x1="${x0}" y1="16" x2="${x1}" y2="16" stroke="#777" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="${(x0+x1)/2}" y="12" text-anchor="middle" font-size="12" fill="#444" style="paint-order:stroke" stroke="#fff" stroke-width="4">${o.total}</text>` }
+  s+=`<rect x="${x0-14}" y="${gy+2}" width="${x1-x0+28}" height="8" rx="3" fill="#e8dcc4"/>`;
+  const planted=i=> o.ends==='both' ? true : o.ends==='none' ? (i>0&&i<g) : (i<g);
+  // ペアの色
+  const tcol=[], gcol=[]; let leftTree=-1, leftGap=-1;
+  if(o.pair){
+    if(o.ends==='both'){ for(let i=0;i<g;i++){ gcol[i]=PAL[i%PAL.length]; tcol[i+1]=PAL[i%PAL.length] } tcol[0]=GRAY; leftTree=0 }
+    else if(o.ends==='none'){ for(let i=1;i<g;i++){ tcol[i]=PAL[(i-1)%PAL.length]; gcol[i-1]=PAL[(i-1)%PAL.length] } gcol[g-1]=GRAY; leftGap=g-1 }
+    else { for(let i=0;i<g;i++){ tcol[i]=PAL[i%PAL.length]; gcol[i]=PAL[i%PAL.length] } }
+  }
+  // 間（かっこ）
+  for(let i=0;i<g;i++){ const a=X(i)+5, b=X(i+1)-5, y=gy+20, c=gcol[i]||'#6b7b8c';
+    s+=`<path d="M${a} ${y-6} L${a} ${y} L${b} ${y} L${b} ${y-6}" fill="none" stroke="${c}" stroke-width="${o.pair?3.5:2}"/>`;
+    if(o.len) s+=`<text x="${(a+b)/2}" y="${y+15}" text-anchor="middle" font-size="11" fill="#444">${o.len}</text>`;
+    if(i===leftGap) s+=`<text x="${(a+b)/2}" y="${y+(o.len?28:15)}" text-anchor="middle" font-size="11" fill="#c8463d" font-weight="700">あまり</text>`;
+    if(o.tap==='gap') s+=`<rect class="tp" data-k="gap" data-x="${(a+b)/2}" data-y="${y-8}" onclick="APP.tap(this)" x="${a-2}" y="${gy-14}" width="${b-a+4}" height="44" fill="rgba(61,133,198,.06)" rx="6"/>`;
+  }
+  // 木
+  for(let i=0;i<=g;i++){
+    if(o.poles && (i===0||i===g)){ s+=pole(X(i),gy); continue }
+    if(planted(i)) s+=treeSvg(X(i),gy,{color:tcol[i], tap:o.tap==='tree', star:i===leftTree, mark:(o.mark||[]).includes(i)});
+    else s+=noTree(X(i),gy);
+  }
+  if(leftTree===0) s+=`<text x="${X(0)}" y="${gy+50}" text-anchor="middle" font-size="11" fill="#c8463d" font-weight="700">あまり</text>`;
+  const defs=`<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#777"/></marker></defs>`;
+  return svgWrap(W,H,defs+s) }
+
+/* 池のまわり。o.n＝木の数（＝間の数） */
+function circleFig(o){
+  const n=o.n, W=340, H=200, cx=170, cy=100, r=66; let s='';
+  s+=`<ellipse cx="${cx}" cy="${cy}" rx="${r-18}" ry="${r-24}" fill="#cfe6f2" stroke="#8fb8cf" stroke-width="2"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="13" fill="#3a6f8c">${o.label||'池'}</text>`;
+  const P=i=>{ const a=-Math.PI/2+i*2*Math.PI/n; return [cx+r*Math.cos(a), cy+r*Math.sin(a)] };
+  for(let i=0;i<n;i++){ const a1=-Math.PI/2+i*2*Math.PI/n+0.2, a2=-Math.PI/2+(i+1)*2*Math.PI/n-0.2, R=r+22;
+    const p1=[cx+R*Math.cos(a1),cy+R*Math.sin(a1)], p2=[cx+R*Math.cos(a2),cy+R*Math.sin(a2)], am=(a1+a2)/2, pm=[cx+(R+14)*Math.cos(am),cy+(R+14)*Math.sin(am)];
+    const c=o.pair?PAL[i%PAL.length]:'#6b7b8c';
+    s+=`<path d="M${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A${R} ${R} 0 0 1 ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}" fill="none" stroke="${c}" stroke-width="${o.pair?3.5:2}"/>`;
+    if(o.len) s+=`<text x="${pm[0].toFixed(1)}" y="${(pm[1]+4).toFixed(1)}" text-anchor="middle" font-size="10" fill="#444">${o.len}</text>`;
+    if(o.tap==='gap'){ const pg=[cx+(R+2)*Math.cos(am),cy+(R+2)*Math.sin(am)]; s+=`<circle class="tp" data-k="gap" data-x="${pg[0].toFixed(1)}" data-y="${pg[1].toFixed(1)}" onclick="APP.tap(this)" cx="${pg[0].toFixed(1)}" cy="${pg[1].toFixed(1)}" r="20" fill="rgba(61,133,198,.08)"/>` }
+  }
+  for(let i=0;i<n;i++){ const [x,y]=P(i); s+=treeSvg(x,y+14,{tap:o.tap==='tree', color:o.pair?PAL[i%PAL.length]:undefined, mark:(o.mark||[]).includes(i)}) }
+  return svgWrap(W,H,s) }
+
+/* 区切る（間の数）。total と unit、shown＝いくつ区切ったか */
+function cutFig(total,unit,shown){
+  const W=340,H=92,x0=24,x1=316, n=total/unit, dx=(x1-x0)/n; let s='';
+  s+=`<rect x="${x0}" y="34" width="${x1-x0}" height="14" rx="3" fill="#eee" stroke="#bbb"/>`;
+  for(let i=0;i<shown;i++){ s+=`<rect x="${x0+i*dx}" y="34" width="${dx}" height="14" fill="${PAL[i%PAL.length]}" opacity=".75"/><text x="${x0+i*dx+dx/2}" y="66" text-anchor="middle" font-size="12" fill="#333">${unit}m</text><text x="${x0+i*dx+dx/2}" y="84" text-anchor="middle" font-size="11" fill="#888">${i+1}つめ</text>` }
+  for(let i=0;i<=shown;i++) s+=`<line x1="${x0+i*dx}" y1="26" x2="${x0+i*dx}" y2="54" stroke="#333" stroke-width="2"/>`;
+  s+=`<text x="${x0}" y="18" font-size="12" fill="#444">0m</text><text x="${x1}" y="18" text-anchor="end" font-size="12" fill="#444">${total}m</text>`;
+  return svgWrap(W,H,s) }
+
+/* 手の指 */
+function handFig(showGaps){
+  let s=`<path d="M70 150 Q60 100 90 92 L250 92 Q280 100 270 150 Z" fill="#f6d7b8" stroke="${INK2}" stroke-width="2"/>`;
+  const xs=[86,128,170,212,254], hs=[50,72,80,72,58];
+  xs.forEach((x,i)=>{ s+=`<rect x="${x-14}" y="${95-hs[i]}" width="28" height="${hs[i]+12}" rx="14" fill="#f6d7b8" stroke="${INK2}" stroke-width="2"/>` });
+  s+=`<rect x="64" y="96" width="212" height="14" fill="#f6d7b8"/>`;
+  if(showGaps) for(let i=0;i<4;i++){ const x=(xs[i]+xs[i+1])/2; s+=`<circle cx="${x}" cy="48" r="11" fill="#3d85c6"/><text x="${x}" y="52" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">${i+1}</text>` }
+  return svgWrap(340,160,s) }
+
+/* 丸太を切る。pieces＝切れの数 */
+function logFig(pieces){
+  const W=340,H=110,x0=26,x1=314,dx=(x1-x0)/pieces; let s='';
+  s+=`<rect x="${x0}" y="34" width="${x1-x0}" height="34" rx="8" fill="#c99b6d" stroke="${INK2}" stroke-width="2"/><ellipse cx="${x1}" cy="51" rx="7" ry="17" fill="#e2c39d" stroke="${INK2}" stroke-width="2"/>`;
+  for(let i=0;i<pieces;i++) s+=`<text x="${x0+i*dx+dx/2}" y="92" text-anchor="middle" font-size="12" fill="#5a3d22">${i+1}切れ</text>`;
+  for(let i=1;i<pieces;i++){ const x=x0+i*dx; s+=`<line x1="${x}" y1="24" x2="${x}" y2="78" stroke="#c8463d" stroke-width="3" stroke-dasharray="5 3"/><text x="${x}" y="18" text-anchor="middle" font-size="12" fill="#c8463d" font-weight="700">✂${i}</text>` }
+  return svgWrap(W,H,s) }
+
+/* 階段。top＝何階まで */
+function stairsFig(top){
+  const W=340,H=40+top*30, sw=(300)/top; let s='';
+  for(let i=0;i<top;i++){ const x=20+i*sw, y=H-20-(i+1)*26;
+    s+=`<rect x="${x}" y="${y}" width="${sw}" height="${H-20-y}" fill="${i%2?'#efe7d8':'#e6dcc8'}" stroke="${INK2}" stroke-width="1.2"/><text x="${x+sw/2}" y="${y+17}" text-anchor="middle" font-size="12" font-weight="700">${i+1}階</text>`;
+    if(i<top-1){ const xa=x+sw/2, ya=y-6, xb=x+sw*1.5, yb=y-32; s+=`<path d="M${xa} ${ya} Q${(xa+xb)/2} ${ya-24} ${xb} ${yb+4}" fill="none" stroke="#3d85c6" stroke-width="2.5" marker-end="url(#ar2)"/><text x="${(xa+xb)/2-4}" y="${ya-20}" text-anchor="middle" font-size="11" fill="#3d85c6" font-weight="700">${i+1}</text>` } }
+  return svgWrap(W,H,`<defs><marker id="ar2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#3d85c6"/></marker></defs>`+s) }
+
+/* テープをのりしろでつなぐ。n＝本数 */
+function tapeFig(n){
+  const W=340,H=100,L=Math.min(96, 300/(n*0.8+0.2)), ov=L*0.2; let s='';
+  for(let i=0;i<n;i++){ const x=20+i*(L-ov), y=30+(i%2)*8; s+=`<rect x="${x}" y="${y}" width="${L}" height="26" fill="${PAL[i%PAL.length]}" opacity=".55" stroke="${INK2}" stroke-width="1.2"/><text x="${x+L/2}" y="${y+18}" text-anchor="middle" font-size="11">${i+1}本め</text>` }
+  for(let i=1;i<n;i++){ const x=20+i*(L-ov); s+=`<rect x="${x}" y="26" width="${ov}" height="42" fill="none" stroke="#e0a020" stroke-width="3"/><text x="${x+ov/2}" y="84" text-anchor="middle" font-size="10" fill="#b8650f" font-weight="700">のりしろ</text>` }
+  return svgWrap(W,H,s) }
+
+/* 間をふやすと木はどうなる？（両はし）の表 */
+function growTable(ends,gs){
+  const rows=(gs||[1,2,3,4]).map(g=>{ const t=ends==='both'?g+1:ends==='none'?g-1:g;
+    return `<div class="gt"><div class="gtf">${lineFig({g,ends,poles:ends==='none'})}</div><div class="gtn">間 <b>${g}</b><br>木 <b>${t}</b></div></div>` }).join('');
+  return `<div class="gtable">${rows}</div>` }
+
+/* ===== 単元とレッスン =====
+   カードの種類
+   say   ：説明（txt, fig）
+   tap   ：図をタップして数える（txt, fig＝tap付きの図, k＝'tree'|'gap', ans, done＝数え終わったときの文）
+   cut   ：区切って間の数を見る（total, unit）
+   flip  ：図を切りかえる（txt, figs:[a,b], btns:[a,b], after）
+   rule  ：きまり（box, txt, fig）
+   q     ：問題（q, fig, kind:'num'|'choice', ans, opts, unit, hint, exp）
+   guide ：手順にそって解く（prob, fig, steps:[{q,kind,ans,opts,unit,hint,ok}], exp）
+*/
+const PATTERNS=['両はしに植える','両はしに植えない','片はしだけ植える','まわり（輪）に植える'];
+const STEP3=`<div class="steps3"><div><b>①</b> 間の数を出す<br><span>全体 ÷ 1つの間</span></div><div><b>②</b> 植え方を見分ける<br><span>両はし？ はしなし？ 片はし？ まわり？</span></div><div><b>③</b> 木の数にする<br><span>＋1・−1・そのまま</span></div></div>`;
+
+const UNITS=[
+ {id:'ueki', name:'植木算', ch:'第1章 規則性や条件', ready:true, lessons:[
+
+ {id:'u0', title:'「木」と「間」', sub:'2つを分けて数える', cards:[
+  {t:'say', txt:'<b>植木算</b>（うえきざん）は、道に木を植えたり、旗をならべたりする問題だよ。<br>大事なのは、2つのものを<b>分けて数える</b>こと。<div class="two"><span>🌳 <b>木</b><br>ならべるもの</span><span>↔ <b>間</b>（あいだ）<br>木と木のすきま</span></div>', fig:()=>lineFig({g:3,ends:'both'})},
+  {t:'tap', txt:'木を1本ずつ<b>タップ</b>して数えよう。', fig:()=>lineFig({g:3,ends:'both',tap:'tree'}), k:'tree', ans:4, done:'木は <b>4本</b> だね。'},
+  {t:'tap', txt:'こんどは<b>間（すきま）</b>をタップして数えよう。下のかっこが「間」だよ。', fig:()=>lineFig({g:3,ends:'both',tap:'gap'}), k:'gap', ans:3, done:'間は <b>3つ</b> だね。'},
+  {t:'q', q:'木は4本、間は3つ。どっちが多い？', fig:()=>lineFig({g:3,ends:'both'}), kind:'choice', opts:['木のほうが1つ多い','間のほうが1つ多い','同じ'], ans:'木のほうが1つ多い',
+   exp:'この並べ方だと、木のほうが1つ多いね。<br>でも、<b>並べ方が変わると、この関係も変わる</b>よ。それをこれから調べていくよ。'},
+  {t:'q', q:'手を広げてみて。指は5本。<b>指と指の間</b>はいくつ？', fig:()=>handFig(false), kind:'num', ans:4, unit:'つ',
+   hint:'指を「木」、指と指のすきまを「間」だと思って、1つずつ数えてみよう。', expFig:()=>handFig(true), exp:'指5本で、間は <b>4つ</b>。<br>「木」と「間」を分けて数えるのが、植木算のスタート！'},
+  {t:'rule', box:'植木算は<br>①<b>木</b>（ならべるもの）と ②<b>間</b>（すきま）<br>を分けて考える', txt:'これから、いちばん先に「<b>間の数</b>」を出すやり方を学ぶよ。'}
+ ]},
+
+ {id:'u1', title:'間の数を出す', sub:'全体 ÷ 1つの間', cards:[
+  {t:'say', txt:'長さ <b>20m</b> の道を、<b>5m</b> ずつ区切るよ。<br>区切ると、間はいくつできるかな？'},
+  {t:'cut', total:20, unit:5, txt:'ボタンを押して、5mずつ区切っていこう。'},
+  {t:'q', q:'20mを5mずつに分けた数は、どんな計算で出せる？', kind:'choice', opts:['20 ÷ 5 ＝ 4','20 − 5 ＝ 15','20 × 5 ＝ 100'], ans:'20 ÷ 5 ＝ 4',
+   hint:'20mの中に、5mがいくつ入るかな？', exp:'「20の中に5がいくつ入るか」だから <b>わり算</b>。20 ÷ 5 ＝ 4 で、間は4つ。'},
+  {t:'rule', box:'間の数 ＝ 全体の長さ ÷ 1つの間の長さ', txt:'⚠️ これは<b>間の数</b>。まだ<b>木の数ではない</b>よ！<br>木の数は「植え方」で決まる（次のレッスン）。'},
+  {t:'q', q:'問題文に「<b>6mおきに</b>」と書いてあった。この 6m は何の長さ？', kind:'choice', opts:['1つの間の長さ','全体の長さ','木の高さ'], ans:'1つの間の長さ',
+   exp:'「〜mおき」「〜mごと」「〜mの間をあけて」は、ぜんぶ <b>1つの間の長さ</b> のことだよ。'},
+  {t:'q', q:'長さ36mの道を、4mおきに区切ります。間はいくつ？', kind:'num', ans:9, unit:'つ', hint:'全体 ÷ 1つの間。36 の中に 4 がいくつ入るかな？', exp:'36 ÷ 4 ＝ 9 で、間は <b>9つ</b>。'}
+ ]},
+
+ {id:'u2', title:'両はしに植える', sub:'木 ＝ 間 ＋1', cards:[
+  {t:'say', txt:'長さ20mの道に、5mおきに木を植えるよ。<br><b>はしからはしまで</b>（両はしにも）植えるよ。', fig:()=>lineFig({g:4,ends:'both',len:'5m',total:'20m'})},
+  {t:'tap', txt:'間は 20 ÷ 5 ＝ <b>4つ</b>。では、木は何本？ タップして数えよう。', fig:()=>lineFig({g:4,ends:'both',len:'5m',tap:'tree'}), k:'tree', ans:5, done:'間4つで、木は <b>5本</b>。'},
+  {t:'say', txt:'間を1つずつふやしてみると…', fig:()=>growTable('both')},
+  {t:'q', q:'両はしに植えるとき、木の数は 間の数 より？', kind:'choice', opts:['1多い','1少ない','同じ'], ans:'1多い', fig:()=>growTable('both')},
+  {t:'say', txt:'<b>どうして1多いの？</b><br>間1つに、その<b>右がわの木</b>1本をペアにしてみよう（同じ色がペア）。<br>すると、左はしの木 ⭐ が1本だけ<b>あまる</b>。<br>だから 木 ＝ 間 ＋ 1。', fig:()=>lineFig({g:4,ends:'both',pair:true})},
+  {t:'rule', box:'両はしに植える<br>木の数 ＝ 間の数 ＋ 1', fig:()=>lineFig({g:4,ends:'both'})},
+  {t:'say', txt:'植木算は、いつもこの<b>3ステップ</b>で解くよ。'+STEP3},
+  {t:'guide', prob:'長さ60mの道の片側に、はしからはしまで10mおきに木を植えます。木は何本いりますか。', steps:[
+    {q:'① 間の数は？', kind:'num', ans:6, unit:'つ', hint:'全体 ÷ 1つの間 ＝ 60 ÷ 10', ok:'60 ÷ 10 ＝ 6'},
+    {q:'② 植え方は？', kind:'choice', opts:PATTERNS, ans:'両はしに植える', hint:'「はしからはしまで」に注目！', ok:'「はしからはしまで」→ 両はし'},
+    {q:'③ 木は何本？', kind:'num', ans:7, unit:'本', hint:'両はしは 木 ＝ 間 ＋ 1', ok:'6 ＋ 1 ＝ 7'}],
+   exp:'答え <b>7本</b>'},
+  {t:'q', q:'長さ45mの道に、はしからはしまで5mおきに旗を立てます。旗は何本？', kind:'num', ans:10, unit:'本', hint:'① 間の数 45 ÷ 5 → ② 両はし → ③ ＋1', exp:'45 ÷ 5 ＝ 9（間）、9 ＋ 1 ＝ <b>10本</b>。'},
+  {t:'q', q:'60mの道の<b>両側</b>に、はしからはしまで10mおきに木を植えます。木は全部で何本？', kind:'num', ans:14, unit:'本', hint:'片側だけなら 7本（さっきの問題）。道の向こう側にも同じだけ植えるよ。', exp:'片側 7本 × 2 ＝ <b>14本</b>。<br>「<b>両はし</b>」と「<b>両側</b>」はちがうよ。気をつけよう！'}
+ ]},
+
+ {id:'u3', title:'両はしに植えない', sub:'木 ＝ 間 −1', cards:[
+  {t:'say', txt:'長さ20mの道の両はしに<b>柱</b>が立っていて、そこには木を植えられない。<br>柱と柱の間に、5mおきに木を植えるよ。', fig:()=>lineFig({g:4,ends:'none',len:'5m',total:'20m',poles:true})},
+  {t:'tap', txt:'間は 20 ÷ 5 ＝ <b>4つ</b>。木は何本？ タップして数えよう。', fig:()=>lineFig({g:4,ends:'none',len:'5m',poles:true,tap:'tree'}), k:'tree', ans:3, done:'間4つで、木は <b>3本</b>。'},
+  {t:'q', q:'両はしに植えないとき、木の数は 間の数 より？', kind:'choice', opts:['1多い','1少ない','同じ'], ans:'1少ない', fig:()=>growTable('none',[2,3,4,5])},
+  {t:'say', txt:'<b>どうして1少ないの？</b><br>木1本に、その<b>左がわの間</b>をペアにしてみよう。<br>すると、右はしの間が1つ<b>あまる</b>。<br>だから 木 ＝ 間 − 1。', fig:()=>lineFig({g:4,ends:'none',pair:true,poles:true})},
+  {t:'rule', box:'両はしに植えない<br>木の数 ＝ 間の数 − 1', txt:'「柱と柱の間に」「はしには植えない」「両はしをのぞいて」などがこの形。'},
+  {t:'guide', prob:'長さ48mの道の両はしに柱があります。柱と柱の間に6mおきに木を植えます（柱のところには植えません）。木は何本？', steps:[
+    {q:'① 間の数は？', kind:'num', ans:8, unit:'つ', hint:'48 ÷ 6', ok:'48 ÷ 6 ＝ 8'},
+    {q:'② 植え方は？', kind:'choice', opts:PATTERNS, ans:'両はしに植えない', hint:'柱のところには植えない…', ok:'柱のところ（両はし）には植えない'},
+    {q:'③ 木は何本？', kind:'num', ans:7, unit:'本', hint:'はしなしは 木 ＝ 間 − 1', ok:'8 − 1 ＝ 7'}],
+   exp:'答え <b>7本</b>'},
+  {t:'q', q:'長さ24mのろうかに、両はしをのぞいて3mおきにいすを置きます。いすは何こ？', kind:'num', ans:7, unit:'こ', hint:'① 24 ÷ 3 → ② はしなし → ③ −1', exp:'24 ÷ 3 ＝ 8（間）、8 − 1 ＝ <b>7こ</b>。'}
+ ]},
+
+ {id:'u4', title:'片はしだけ植える', sub:'木 ＝ 間', cards:[
+  {t:'say', txt:'長さ20mの道に、5mおきに木を植えるよ。<br><b>スタートのはしには植えて、ゴールのはしには植えない</b>。', fig:()=>lineFig({g:4,ends:'left',len:'5m',total:'20m'})},
+  {t:'tap', txt:'間は <b>4つ</b>。木は何本？ タップして数えよう。', fig:()=>lineFig({g:4,ends:'left',len:'5m',tap:'tree'}), k:'tree', ans:4, done:'間4つで、木も <b>4本</b>。'},
+  {t:'q', q:'片はしだけ植えるとき、木の数は 間の数 と比べて？', kind:'choice', opts:['1多い','1少ない','同じ'], ans:'同じ'},
+  {t:'say', txt:'木1本に、その<b>右がわの間</b>をペアにすると、<b>ぴったり</b>ペアになって、あまりなし。<br>だから 木 ＝ 間。', fig:()=>lineFig({g:4,ends:'left',pair:true})},
+  {t:'rule', box:'片はしだけ植える<br>木の数 ＝ 間の数', txt:'「〜の前から植えて、〜の前には植えない」などがこの形。'},
+  {t:'guide', prob:'家から公園まで100mあります。家の前から10mおきに旗を立てます。公園の前には立てません。旗は何本？', steps:[
+    {q:'① 間の数は？', kind:'num', ans:10, unit:'つ', hint:'100 ÷ 10', ok:'100 ÷ 10 ＝ 10'},
+    {q:'② 植え方は？', kind:'choice', opts:PATTERNS, ans:'片はしだけ植える', hint:'家の前には立てる、公園の前には立てない', ok:'家の前だけ → 片はし'},
+    {q:'③ 旗は何本？', kind:'num', ans:10, unit:'本', hint:'片はしは 木 ＝ 間', ok:'10 のまま'}],
+   exp:'答え <b>10本</b>'},
+  {t:'q', q:'長さ35mのへいに、左はしから7mおきにくいを打ちます。右はしには打ちません。くいは何本？', kind:'num', ans:5, unit:'本', hint:'① 35 ÷ 7 → ② 片はし → ③ そのまま', exp:'35 ÷ 7 ＝ 5（間）、そのまま <b>5本</b>。'}
+ ]},
+
+ {id:'u5', title:'池のまわり（輪）', sub:'木 ＝ 間', cards:[
+  {t:'say', txt:'まわりの長さが20mの池のまわりに、5mおきに木を植えるよ。', fig:()=>circleFig({n:4,len:'5m'})},
+  {t:'tap', txt:'木は何本？ タップして数えよう。', fig:()=>circleFig({n:4,len:'5m',tap:'tree'}), k:'tree', ans:4, done:'木は <b>4本</b>。間も 20 ÷ 5 ＝ 4つ。<b>同じ数</b>だね。'},
+  {t:'flip', txt:'<b>どうして同じになるの？</b><br>両はしに植えたまっすぐな道（間4つ・木5本）を、くるっとまるめてみよう。',
+   figs:[()=>lineFig({g:4,ends:'both',mark:[0,4]}), ()=>circleFig({n:4,mark:[0]})], btns:['まるめる 🔄','もとにもどす'],
+   after:'両はしの2本（〇の木）が<b>重なって1本</b>になる。<br>だから 木 ＝ 間 ＋ 1 − 1 ＝ <b>間</b>。'},
+  {t:'rule', box:'まわり（輪）に植える<br>木の数 ＝ 間の数', txt:'池・円・公園のまわり・丸いテーブルなど、<b>はしがない形</b>はぜんぶこれ。'},
+  {t:'guide', prob:'まわりの長さが72mの池のまわりに、8mおきに木を植えます。木は何本？', steps:[
+    {q:'① 間の数は？', kind:'num', ans:9, unit:'つ', hint:'72 ÷ 8', ok:'72 ÷ 8 ＝ 9'},
+    {q:'② 植え方は？', kind:'choice', opts:PATTERNS, ans:'まわり（輪）に植える', hint:'池のまわり…はしはあるかな？', ok:'池のまわり → 輪'},
+    {q:'③ 木は何本？', kind:'num', ans:9, unit:'本', hint:'輪は 木 ＝ 間', ok:'9 のまま'}],
+   exp:'答え <b>9本</b>'},
+  {t:'q', q:'まわりの長さが90cmの丸いケーキのふちに、6cmおきにいちごをのせます。いちごは何こ？', kind:'num', ans:15, unit:'こ', hint:'① 90 ÷ 6 → ② 輪 → ③ そのまま', exp:'90 ÷ 6 ＝ 15（間）、そのまま <b>15こ</b>。'}
+ ]},
+
+ {id:'u6', title:'逆の問題', sub:'木の数 → 長さ', cards:[
+  {t:'say', txt:'こんどは<b>逆</b>。木の数がわかっていて、長さを求めるよ。<br>手順も逆になる。<div class="steps3"><div><b>①</b> 木の数 → 間の数</div><div><b>②</b> 間の数 × 1つの間 ＝ 長さ</div></div>'},
+  {t:'q', q:'はしからはしまで、木を8本植えました。間はいくつ？', fig:()=>lineFig({g:7,ends:'both'}), kind:'choice', opts:['7つ','8つ','9つ'], ans:'7つ',
+   hint:'両はしは 木 ＝ 間 ＋ 1。だから 間は木より…？', exp:'両はしは 木が間より1多い。だから 間 ＝ 8 − 1 ＝ <b>7つ</b>。'},
+  {t:'rule', box:'木の数から間の数を出す<br>両はし：間 ＝ 木 − 1<br>はしなし：間 ＝ 木 ＋ 1<br>片はし・輪：間 ＝ 木', txt:'覚えられなくても大丈夫。<b>小さい数で図をかけば</b>すぐわかるよ（木2本なら間はいくつ？）。'},
+  {t:'guide', prob:'まっすぐな道に、はしからはしまで5mおきに木を8本植えました。道の長さは何m？', steps:[
+    {q:'① 間の数は？', kind:'num', ans:7, unit:'つ', hint:'両はしは 間 ＝ 木 − 1', ok:'8 − 1 ＝ 7'},
+    {q:'② 長さの計算は？', kind:'choice', opts:['7 × 5','8 × 5','7 ÷ 5'], ans:'7 × 5', hint:'間の数 × 1つの間の長さ', ok:'間の数 × 1つの間'},
+    {q:'③ 道の長さは？', kind:'num', ans:35, unit:'m', hint:'7 × 5', ok:'7 × 5 ＝ 35'}],
+   exp:'答え <b>35m</b>'},
+  {t:'guide', prob:'池のまわりに、4mおきに木を12本植えました。池のまわりの長さは何m？', steps:[
+    {q:'① 間の数は？', kind:'num', ans:12, unit:'つ', hint:'輪は 間 ＝ 木', ok:'12 のまま'},
+    {q:'② まわりの長さは？', kind:'num', ans:48, unit:'m', hint:'12 × 4', ok:'12 × 4 ＝ 48'}],
+   exp:'答え <b>48m</b>'},
+  {t:'q', q:'両はしに柱がある道に、柱と柱の間だけ6mおきに木を5本植えました。道の長さは何m？', kind:'num', ans:36, unit:'m', hint:'はしなしは 間 ＝ 木 ＋ 1。間は 6つ。', exp:'間 ＝ 5 ＋ 1 ＝ 6、6 × 6 ＝ <b>36m</b>。'},
+  {t:'q', q:'長さ40mの道に、はしからはしまで同じ間をあけて木を9本植えました。何mおき？', kind:'num', ans:5, unit:'m', hint:'間 ＝ 9 − 1 ＝ 8つ。40mを8つに分けると？', exp:'間 ＝ 9 − 1 ＝ 8、40 ÷ 8 ＝ <b>5m</b>おき。'}
+ ]},
+
+ {id:'u7', title:'形を変えた植木算', sub:'丸太・階段・テープ', cards:[
+  {t:'say', txt:'植木算は、木のほかにもいろいろな形で出てくるよ。<br>大事なのは「<b>木にあたるのはどれ？ 間にあたるのはどれ？</b>」を見つけること。'},
+  {t:'q', q:'<b>丸太を切る</b>：1本の丸太を4つに切り分けます。切るのは何回？', fig:()=>logFig(4), kind:'num', ans:3, unit:'回', hint:'図の ✂ を数えてみよう。丸太のはしは切らないよ。',
+   exp:'切るのは <b>3回</b>。<br>「1切れ」が<b>間</b>、「切り口」が<b>木</b>。はしは切らないから「<b>両はしに植えない</b>」と同じ。<br>切る回数 ＝ 切れの数 − 1'},
+  {t:'guide', prob:'長さ2mの丸太を25cmずつに切り分けます。1回切るのに3分かかります。全部切るのに何分？', steps:[
+    {q:'① 何切れになる？', kind:'num', ans:8, unit:'切れ', hint:'2m ＝ 200cm。200 ÷ 25', ok:'200 ÷ 25 ＝ 8'},
+    {q:'② 切る回数は？', kind:'num', ans:7, unit:'回', hint:'切る回数 ＝ 切れの数 − 1', ok:'8 − 1 ＝ 7'},
+    {q:'③ 何分？', kind:'num', ans:21, unit:'分', hint:'7回 × 3分', ok:'7 × 3 ＝ 21'}],
+   exp:'答え <b>21分</b>（8 × 3 ＝ 24分 はまちがい！）'},
+  {t:'q', q:'<b>階段</b>：1階から5階まで上ります。「1つ上の階へ上る」のは何回分？', fig:()=>stairsFig(5), kind:'num', ans:4, unit:'回分', hint:'青い矢印を数えてみよう。',
+   exp:'<b>4回分</b>。<br>「階」が<b>木</b>、「階と階の間の階段」が<b>間</b>。「両はし」と同じで、上る回数 ＝ 階 − 1。'},
+  {t:'guide', prob:'1階から3階まで上るのに24秒かかります。同じ速さで、1階から7階まで上ると何秒？', fig:()=>stairsFig(7), steps:[
+    {q:'① 1階→3階は何回分？', kind:'num', ans:2, unit:'回分', hint:'3 − 1', ok:'3 − 1 ＝ 2'},
+    {q:'② 1回分は何秒？', kind:'num', ans:12, unit:'秒', hint:'24 ÷ 2', ok:'24 ÷ 2 ＝ 12'},
+    {q:'③ 1階→7階は何回分？', kind:'num', ans:6, unit:'回分', hint:'7 − 1', ok:'7 − 1 ＝ 6'},
+    {q:'④ 何秒？', kind:'num', ans:72, unit:'秒', hint:'6 × 12', ok:'6 × 12 ＝ 72'}],
+   exp:'答え <b>72秒</b>（24 ÷ 3 として 1階分 8秒…とするのはまちがい！）'},
+  {t:'say', txt:'<b>テープをつなぐ</b>：テープを少し重ねて（のりしろ）つなぐよ。<br>テープが<b>木</b>、のりしろが<b>間</b>。のりしろは「テープとテープの間」だけだから、<b>のりしろの数 ＝ テープの数 − 1</b>。', fig:()=>tapeFig(3)},
+  {t:'guide', prob:'長さ10cmのテープ5本を、のりしろ2cmでまっすぐつなぎます。全体の長さは何cm？', fig:()=>tapeFig(5), steps:[
+    {q:'① テープを全部たすと？', kind:'num', ans:50, unit:'cm', hint:'10 × 5', ok:'10 × 5 ＝ 50'},
+    {q:'② のりしろは何か所？', kind:'num', ans:4, unit:'か所', hint:'のりしろ ＝ テープの数 − 1', ok:'5 − 1 ＝ 4'},
+    {q:'③ 重なって短くなる長さは？', kind:'num', ans:8, unit:'cm', hint:'2 × 4', ok:'2 × 4 ＝ 8'},
+    {q:'④ 全体の長さは？', kind:'num', ans:42, unit:'cm', hint:'50 − 8', ok:'50 − 8 ＝ 42'}],
+   exp:'答え <b>42cm</b>'},
+  {t:'rule', box:'木と間を見つけよう<br>丸太：切り口＝木（はしなし）<br>階段：階＝木（両はし）<br>テープ：のりしろ＝間', txt:'これで植木算の考え方はぜんぶ！<br>あとは『自由自在』の問題で、<b>3ステップ</b>をつかって練習しよう。'}
+ ]}
+ ]},
+ {id:'shuki', name:'周期算', ch:'第1章 規則性や条件'}, {id:'shugo', name:'集合算', ch:'第1章 規則性や条件'}, {id:'suiri', name:'推理の問題', ch:'第1章 規則性や条件'},
+ {id:'wasa', name:'和差算・差分け算', ch:'第2章 和と差'}, {id:'tsuru', name:'つるかめ算', ch:'第2章 和と差'}, {id:'sashu', name:'差集め算・過不足算', ch:'第2章 和と差'}, {id:'heikin', name:'平均算', ch:'第2章 和と差'}, {id:'shokyo', name:'消去算', ch:'第2章 和と差'}, {id:'nenrei', name:'年れい算', ch:'第2章 和と差'},
+ {id:'bunpai', name:'分配算', ch:'第3章 割合や比'}, {id:'baisu', name:'倍数算', ch:'第3章 割合や比'}, {id:'soto', name:'相当算', ch:'第3章 割合や比'}, {id:'soneki', name:'損益算', ch:'第3章 割合や比'}, {id:'noudo', name:'濃度算', ch:'第3章 割合や比'}, {id:'shigoto', name:'仕事算・のべ算', ch:'第3章 割合や比'}, {id:'newton', name:'ニュートン算', ch:'第3章 割合や比'}
+];
+
+/* 植木算のまとめ（いつでも見られる） */
+function summaryHtml(){ return `
+ <div class="card"><div class="ttl">解き方の3ステップ</div>${STEP3}</div>
+ <div class="card"><div class="ttl">4つの植え方</div>
+  <div class="sumrow"><div>${lineFig({g:3,ends:'both'})}</div><div><b>両はしに植える</b><br>木 ＝ 間 ＋ 1</div></div>
+  <div class="sumrow"><div>${lineFig({g:3,ends:'none',poles:true})}</div><div><b>両はしに植えない</b><br>木 ＝ 間 − 1</div></div>
+  <div class="sumrow"><div>${lineFig({g:3,ends:'left'})}</div><div><b>片はしだけ</b><br>木 ＝ 間</div></div>
+  <div class="sumrow"><div>${circleFig({n:4})}</div><div><b>まわり（輪）</b><br>木 ＝ 間</div></div>
+  <div class="muted">迷ったら、小さい数（間2つ くらい）で図をかいて数えよう。</div></div>
+ <div class="card"><div class="ttl">形を変えた植木算</div><ul class="list">
+  <li>丸太：切る回数 ＝ 切れの数 − 1</li><li>階段：上る回数 ＝ 階 − 1（1階→5階は4回分）</li><li>テープ：のりしろ ＝ テープの数 − 1</li><li>道の<b>両側</b>に植える → 片側の本数 × 2</li></ul></div>` }
+
+/* ===== チャレンジ問題（植木算）=====
+   まず問題を解く → まちがえたら手順に分けて解き直す → 手順でまちがえたら、その部分の説明（BACKS）に戻る → 類題でたしかめる */
+const BACKS={
+  gap:{name:'間の数の出し方', cards:['u1:1','u1:3','u1:4']},
+  both:{name:'両はしに植える', cards:['u2:1','u2:4','u2:5']},
+  none:{name:'両はしに植えない', cards:['u3:1','u3:3','u3:4']},
+  left:{name:'片はしだけ植える', cards:['u4:1','u4:3','u4:4']},
+  ring:{name:'まわり（輪）に植える', cards:['u5:1','u5:2','u5:3']},
+  reverse:{name:'木の数から間の数を出す', cards:['u6:1','u6:2']},
+  sides:{name:'両側に植える', cards:[{t:'say', txt:'「<b>両側</b>」は、道の<b>こちら側と向こう側</b>の2列に植えること。<br>まず<b>片側の本数</b>を出して、<b>×2</b> するよ。<br>「両はし」（道のはしっこ）とはちがうので気をつけよう。', fig:()=>lineFig({g:3,ends:'both'})+lineFig({g:3,ends:'both'})}]},
+  log:{name:'丸太を切る回数', cards:['u7:1']},
+  rest:{name:'休む回数', cards:[{t:'say', txt:'休むのは「<b>切ったあと、次を切る前</b>」。<br>最後に切ったあとは休まない。<br>だから休む回数は<b>切る回数の「間」</b>＝ <b>切る回数 − 1</b>（はしに植えない植木算と同じ）。', fig:()=>logFig(4)}]},
+  stairs:{name:'階段の回数', cards:['u7:3']},
+  tape:{name:'のりしろの数', cards:['u7:5']}
+};
+const PAT_BACK={'両はしに植える':'both','両はしに植えない':'none','片はしだけ植える':'left','まわり（輪）に植える':'ring'};
+const pat=(ans)=>({q:'② 植え方は？', kind:'choice', opts:PATTERNS, ans, back:PAT_BACK[ans]});
+const CHALLENGES=[
+ {id:'c1', tag:'両はし', q:'長さ120mの道の片側に、はしからはしまで8mおきに木を植えます。木は何本いりますか。', ans:16, unit:'本',
+  steps:[{q:'① 間の数は？', kind:'num', ans:15, unit:'つ', back:'gap', ok:'120 ÷ 8 ＝ 15'}, Object.assign(pat('両はしに植える'),{ok:'「はしからはしまで」→ 両はし'}), {q:'③ 木は何本？', kind:'num', ans:16, unit:'本', back:'both', ok:'15 ＋ 1 ＝ 16'}],
+  exp:'120 ÷ 8 ＝ 15（間）、両はしなので 15 ＋ 1 ＝ 16本',
+  sim:{q:'長さ90mの道の片側に、はしからはしまで5mおきに旗を立てます。旗は何本？', ans:19, unit:'本', hint:'① 90 ÷ 5 ② 両はし ③ ＋1', exp:'90 ÷ 5 ＝ 18、18 ＋ 1 ＝ 19本'}},
+ {id:'c2', tag:'両側', q:'長さ150mの道の両側に、はしからはしまで10mおきに木を植えます。木は全部で何本いりますか。', ans:32, unit:'本',
+  steps:[{q:'① 間の数は？', kind:'num', ans:15, unit:'つ', back:'gap', ok:'150 ÷ 10 ＝ 15'}, Object.assign(pat('両はしに植える'),{ok:'はしからはしまで → 両はし'}), {q:'③ 片側は何本？', kind:'num', ans:16, unit:'本', back:'both', ok:'15 ＋ 1 ＝ 16'}, {q:'④ 両側で全部で何本？', kind:'num', ans:32, unit:'本', back:'sides', ok:'16 × 2 ＝ 32'}],
+  exp:'片側 150 ÷ 10 ＋ 1 ＝ 16本、両側で 16 × 2 ＝ 32本',
+  sim:{q:'長さ80mの道の両側に、はしからはしまで5mおきに街灯を立てます。街灯は全部で何本？', ans:34, unit:'本', hint:'片側：80 ÷ 5 ＋ 1。それを ×2', exp:'片側 16 ＋ 1 ＝ 17本、17 × 2 ＝ 34本'}},
+ {id:'c3', tag:'はしなし', q:'長さ96mの道の両はしに電柱があります。電柱と電柱の間に、8mおきに木を植えます（電柱のところには植えません）。木は何本？', ans:11, unit:'本',
+  steps:[{q:'① 間の数は？', kind:'num', ans:12, unit:'つ', back:'gap', ok:'96 ÷ 8 ＝ 12'}, Object.assign(pat('両はしに植えない'),{ok:'電柱のところ（両はし）には植えない'}), {q:'③ 木は何本？', kind:'num', ans:11, unit:'本', back:'none', ok:'12 − 1 ＝ 11'}],
+  exp:'96 ÷ 8 ＝ 12（間）、はしなしなので 12 − 1 ＝ 11本',
+  sim:{q:'長さ63mのへいに、両はしをのぞいて7mおきにくいを打ちます。くいは何本？', ans:8, unit:'本', hint:'① 63 ÷ 7 ② はしなし ③ −1', exp:'63 ÷ 7 ＝ 9、9 − 1 ＝ 8本'}},
+ {id:'c4', tag:'池のまわり', q:'まわりの長さが240mの池のまわりに、12mおきに木を植えます。木は何本いりますか。', ans:20, unit:'本',
+  steps:[{q:'① 間の数は？', kind:'num', ans:20, unit:'つ', back:'gap', ok:'240 ÷ 12 ＝ 20'}, Object.assign(pat('まわり（輪）に植える'),{ok:'池のまわり → 輪（はしがない）'}), {q:'③ 木は何本？', kind:'num', ans:20, unit:'本', back:'ring', ok:'輪は 間 ＝ 木 → 20'}],
+  exp:'240 ÷ 12 ＝ 20（間）、輪なので木も 20本',
+  sim:{q:'まわりの長さが180mの公園のまわりに、15mおきに旗を立てます。旗は何本？', ans:12, unit:'本', hint:'① 180 ÷ 15 ② 輪 ③ そのまま', exp:'180 ÷ 15 ＝ 12、輪なので 12本'}},
+ {id:'c5', tag:'逆算（長さ）', q:'まっすぐな道に、はしからはしまで同じ間をあけて木を13本植えたら、木と木の間は6mでした。道の長さは何m？', ans:72, unit:'m',
+  steps:[{q:'① 間の数は？', kind:'num', ans:12, unit:'つ', back:'reverse', ok:'両はしは 間 ＝ 木 − 1 → 13 − 1 ＝ 12'}, {q:'② 道の長さは？', kind:'num', ans:72, unit:'m', back:'gap', ok:'12 × 6 ＝ 72'}],
+  exp:'間 ＝ 13 − 1 ＝ 12、12 × 6 ＝ 72m',
+  sim:{q:'まっすぐな道に、はしからはしまで4mおきに木を21本植えました。道の長さは何m？', ans:80, unit:'m', hint:'間 ＝ 21 − 1。それに 4m をかける', exp:'間 20、20 × 4 ＝ 80m'}},
+ {id:'c6', tag:'逆算（何mおき）', q:'まわりの長さが150mの池のまわりに、同じ間をあけて木を25本植えます。何mおきに植えればよいですか。', ans:6, unit:'m',
+  steps:[{q:'① 間の数は？', kind:'num', ans:25, unit:'つ', back:'ring', ok:'輪は 間 ＝ 木 → 25'}, {q:'② 何mおき？', kind:'num', ans:6, unit:'m', back:'gap', ok:'150 ÷ 25 ＝ 6'}],
+  exp:'輪なので間も25、150 ÷ 25 ＝ 6mおき',
+  sim:{q:'まわりの長さが120mの円形の花だんのまわりに、同じ間をあけてくいを24本打ちます。何mおき？', ans:5, unit:'m', hint:'輪は 間 ＝ くいの数。120 をその数でわる', exp:'間 24、120 ÷ 24 ＝ 5mおき'}},
+ {id:'c7', tag:'丸太と休み', q:'長さ3mの丸太を30cmずつに切り分けます。1回切るのに4分かかり、1回切るごとに1分休みます。全部切り終わるのに何分かかりますか。', ans:44, unit:'分',
+  steps:[{q:'① 何切れになる？', kind:'num', ans:10, unit:'切れ', back:'gap', ok:'3m ＝ 300cm、300 ÷ 30 ＝ 10'}, {q:'② 切る回数は？', kind:'num', ans:9, unit:'回', back:'log', ok:'10 − 1 ＝ 9'}, {q:'③ 切っている時間は？', kind:'num', ans:36, unit:'分', ok:'4 × 9 ＝ 36', hint:'1回4分 × 切る回数'}, {q:'④ 休む回数は？', kind:'num', ans:8, unit:'回', back:'rest', ok:'最後に切ったあとは休まない → 9 − 1 ＝ 8'}, {q:'⑤ 全部で何分？', kind:'num', ans:44, unit:'分', ok:'36 ＋ 8 ＝ 44', hint:'切る時間 ＋ 休む時間（1分 × 休む回数）'}],
+  exp:'10切れ → 切る9回（36分）、休み8回（8分）、合わせて 44分',
+  sim:{q:'長さ2mの丸太を25cmずつに切り分けます。1回切るのに3分かかり、1回切るごとに1分休みます。全部で何分？', ans:27, unit:'分', hint:'8切れ → 切る回数は？ → 休む回数は切る回数 −1', exp:'8切れ → 切る7回（21分）、休み6回（6分）、合わせて 27分'}},
+ {id:'c8', tag:'階段', q:'1階から4階まで階段で上るのに36秒かかります。同じ速さで1階から10階まで上ると何秒かかりますか。', ans:108, unit:'秒',
+  steps:[{q:'① 1階→4階は、何階分上る？', kind:'num', ans:3, unit:'階分', back:'stairs', ok:'4 − 1 ＝ 3'}, {q:'② 1階分は何秒？', kind:'num', ans:12, unit:'秒', ok:'36 ÷ 3 ＝ 12', hint:'36秒を ①の数でわる'}, {q:'③ 1階→10階は、何階分？', kind:'num', ans:9, unit:'階分', back:'stairs', ok:'10 − 1 ＝ 9'}, {q:'④ 何秒？', kind:'num', ans:108, unit:'秒', ok:'12 × 9 ＝ 108', hint:'1階分の秒数 × ③'}],
+  exp:'1階分 36 ÷ 3 ＝ 12秒、1階→10階は 9階分で 12 × 9 ＝ 108秒',
+  sim:{q:'1階から3階まで上るのに40秒かかります。同じ速さで1階から6階まで上ると何秒？', ans:100, unit:'秒', hint:'1階→3階は2階分。1階分は？ 1階→6階は何階分？', exp:'1階分 40 ÷ 2 ＝ 20秒、5階分で 20 × 5 ＝ 100秒'}},
+ {id:'c9', tag:'テープ', q:'長さ15cmのテープ8本を、のりしろを2cmにしてまっすぐ1本につなぎます。全体の長さは何cmですか。', ans:106, unit:'cm',
+  steps:[{q:'① テープを全部たすと？', kind:'num', ans:120, unit:'cm', ok:'15 × 8 ＝ 120', hint:'15cm が 8本'}, {q:'② のりしろは何か所？', kind:'num', ans:7, unit:'か所', back:'tape', ok:'8 − 1 ＝ 7'}, {q:'③ 重なって短くなる長さは？', kind:'num', ans:14, unit:'cm', ok:'2 × 7 ＝ 14', hint:'2cm × のりしろの数'}, {q:'④ 全体の長さは？', kind:'num', ans:106, unit:'cm', ok:'120 − 14 ＝ 106', hint:'① − ③'}],
+  exp:'120 − 2 × 7 ＝ 106cm',
+  sim:{q:'長さ12cmのテープ6本を、のりしろ3cmでまっすぐつなぎます。全体の長さは何cm？', ans:57, unit:'cm', hint:'全部で 12 × 6。のりしろは 6 − 1 か所', exp:'72 − 3 × 5 ＝ 57cm'}}
+];
+function backCard(ref){ if(typeof ref!=='string') return ref; const [lid,i]=ref.split(':'); return LMAP[lid].cards[Number(i)] }
+
+/* ===== 相棒：森のモモンガ（英検アプリのハリネズミと同じ北欧の絵本風。太めのやさしい線・くすんだ色・点の目）=====
+   1 森のどんぐり → 2 生まれたて → 3 子ども（どんぐり）→ 4 成長期（マフラー・飛膜を少し広げる）
+   → 5 一人前（はじめての空：ゴーグル）→ 6 おしゃれ（マフラーをなびかせて飛ぶ）→ 7 かがやく（夜空・星の冠）→ 8 最終進化（月夜を大きく飛ぶ） */
+function mon(stage){
+  const S=stage, cx=256;
+  const INK='#3b3330', CREAM='#fbf3e4', FUR='#b3a493', FUR2='#958473', FUR3='#cfc3b4', PINK='#e9a5a0', SAGE='#9db89a', MUS='#e3b85a', SKY='#9cc0d6', RED='#d9776b', NUT='#a8714a', CAP='#7d5a3c';
+  const lw=7;
+  const star=(x,y,r,fill)=>{ let p=''; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, rr=i%2?r*0.45:r; p+=(i?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1) } return `<path d="${p}Z" fill="${fill}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` };
+  const acorn=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-26 -2 Q-28 40 0 52 Q28 40 26 -2Z" fill="${NUT}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M-32 0 Q-30 -30 0 -32 Q30 -30 32 0 Q0 10 -32 0Z" fill="${CAP}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M-18 -16 l8 8 M-2 -22 l8 8 M14 -16 l8 8" stroke="#e9bf8f" stroke-width="4" stroke-linecap="round"/><path d="M0 -32 q2 -14 12 -18" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
+  const cloud=(x,y,s)=>`<path d="M${x-40*s} ${y} a${18*s} ${18*s} 0 0 1 ${22*s} ${-20*s} a${24*s} ${24*s} 0 0 1 ${42*s} ${-4*s} a${18*s} ${18*s} 0 0 1 ${20*s} ${24*s}Z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+  // 顔（頭の中心 hx,hy、半径 HR,HRY、大きさ sc）
+  const face=(hx,hy,HR,HRY,sc,brow)=>{ let f='';
+    for(const sx of [-1,1]){ const ex=hx+sx*HR*0.72, ey=hy-HRY*0.66;   // 小さな丸い耳
+      f+=`<ellipse cx="${ex}" cy="${ey}" rx="${22*sc}" ry="${24*sc}" fill="${FUR}" stroke="${INK}" stroke-width="${lw-1}" transform="rotate(${sx*25} ${ex} ${ey})"/><ellipse cx="${ex}" cy="${ey+3*sc}" rx="${11*sc}" ry="${13*sc}" fill="${PINK}" transform="rotate(${sx*25} ${ex} ${ey})"/>` }
+    f+=`<ellipse cx="${hx}" cy="${hy}" rx="${HR}" ry="${HRY}" fill="${FUR}" stroke="${INK}" stroke-width="${lw}"/>`;
+    f+=`<path d="M${hx-HR*0.78} ${hy+HRY*0.1} C${hx-HR*0.7} ${hy-HRY*0.35} ${hx-HR*0.2} ${hy-HRY*0.2} ${hx} ${hy-HRY*0.02} C${hx+HR*0.2} ${hy-HRY*0.2} ${hx+HR*0.7} ${hy-HRY*0.35} ${hx+HR*0.78} ${hy+HRY*0.1} C${hx+HR*0.72} ${hy+HRY*0.86} ${hx-HR*0.72} ${hy+HRY*0.86} ${hx-HR*0.78} ${hy+HRY*0.1}Z" fill="${CREAM}"/>`;
+    f+=`<path d="M${hx} ${hy-HRY*0.95} q${-8*sc} ${30*sc} 0 ${52*sc}" stroke="${FUR2}" stroke-width="${10*sc}" fill="none" stroke-linecap="round" opacity=".7"/>`;
+    const ey=hy+HRY*0.02;
+    for(const sx of [-1,1]){ const x=hx+sx*HR*0.38;
+      f+=`<ellipse cx="${x}" cy="${ey}" rx="${13*sc}" ry="${15*sc}" fill="${INK}"/><circle cx="${x-4*sc}" cy="${ey-5*sc}" r="${4.5*sc}" fill="#fff"/><circle cx="${x+4*sc}" cy="${ey+5*sc}" r="${2*sc}" fill="#fff" opacity=".8"/>`;
+      if(brow) f+=`<path d="M${x-sx*12*sc} ${ey-28*sc} L${x+sx*12*sc} ${ey-23*sc}" stroke="${INK}" stroke-width="${5*sc}" stroke-linecap="round"/>`;
+      f+=`<ellipse cx="${hx+sx*HR*0.6}" cy="${ey+HRY*0.36}" rx="${15*sc}" ry="${9*sc}" fill="${PINK}" opacity=".75"/>`; }
+    const ny=ey+HRY*0.3;
+    f+=`<ellipse cx="${hx}" cy="${ny}" rx="${8*sc}" ry="${6*sc}" fill="${INK}"/><path d="M${hx-10*sc} ${ny+9*sc} Q${hx-5*sc} ${ny+16*sc} ${hx} ${ny+10*sc} Q${hx+5*sc} ${ny+16*sc} ${hx+10*sc} ${ny+9*sc}" stroke="${INK}" stroke-width="${4*sc}" fill="none" stroke-linecap="round"/>`;
+    return f };
+  let g='';
+  if(S===1){ // 森のどんぐり
+    g+=`<ellipse cx="256" cy="432" rx="96" ry="13" fill="${INK}" opacity=".12"/>`+acorn(256,250,3.3)+
+      `<path d="M190 300 q22 -18 44 0 q22 18 44 0 q22 -18 44 0" stroke="${SAGE}" stroke-width="9" fill="none" stroke-linecap="round" opacity=".9"/><circle cx="214" cy="356" r="10" fill="${PINK}"/><circle cx="300" cy="340" r="8" fill="${MUS}"/>`;
+    return wrap(g) }
+
+  if(S<=4){ // ---- すわっている姿（2〜4）----
+    const sc=[0,0.78,0.86,0.94][S-1], cy=350, R=82*sc, RY=86*sc, hy=cy-RY*1.15, HR=100*sc, HRY=86*sc;
+    g+=`<ellipse cx="${cx+10}" cy="${cy+RY+8}" rx="${R*1.9}" ry="12" fill="${INK}" opacity=".12"/>`;
+    // 平たいしっぽ（うしろ・右下へ）
+    g+=`<path d="M${cx+R*0.5} ${cy+RY*0.7} C${cx+R*1.4} ${cy+RY*0.55} ${cx+R*2.1} ${cy+RY*0.6} ${cx+R*2.35} ${cy+RY*0.9} C${cx+R*2.1} ${cy+RY*1.12} ${cx+R*1.3} ${cy+RY*1.1} ${cx+R*0.5} ${cy+RY*1.0}Z" fill="${FUR2}" stroke="${INK}" stroke-width="${lw-1}" stroke-linejoin="round"/>
+    <path d="M${cx+R*1.0} ${cy+RY*0.86} Q${cx+R*1.6} ${cy+RY*0.8} ${cx+R*2.05} ${cy+RY*0.9}" stroke="${FUR3}" stroke-width="${7*sc}" fill="none" stroke-linecap="round"/>`;
+    // 飛膜（手首から足首まで。4は少し広げる）
+    const spread=S===4?1.35:1.12;
+    for(const sx of [-1,1]) g+=`<path d="M${cx+sx*R*0.6} ${cy-RY*0.45} Q${cx+sx*R*spread} ${cy-RY*0.2} ${cx+sx*R*(spread+0.12)} ${cy+RY*0.25} Q${cx+sx*R*(spread-0.08)} ${cy+RY*0.5} ${cx+sx*R*(spread+0.05)} ${cy+RY*0.8} L${cx+sx*R*0.6} ${cy+RY*0.9}Z" fill="${FUR2}" stroke="${INK}" stroke-width="${lw-1}" stroke-linejoin="round"/>`;
+    for(const sx of [-1,1]) g+=`<ellipse cx="${cx+sx*R*0.55}" cy="${cy+RY*0.95}" rx="${28*sc}" ry="${14*sc}" fill="${FUR}" stroke="${INK}" stroke-width="${lw-2}"/>`;
+    g+=`<ellipse cx="${cx}" cy="${cy+RY*0.15}" rx="${R}" ry="${RY}" fill="${FUR}" stroke="${INK}" stroke-width="${lw}"/><ellipse cx="${cx}" cy="${cy+RY*0.3}" rx="${R*0.62}" ry="${RY*0.68}" fill="${CREAM}"/>`;
+    if(S>=3) g+=acorn(cx, cy+RY*0.25, 0.8*sc);
+    for(const sx of [-1,1]){ const ax=cx+sx*R*(S>=3?0.38:0.62), ay=cy+RY*0.22; g+=`<ellipse cx="${ax}" cy="${ay}" rx="${14*sc}" ry="${22*sc}" fill="${FUR}" stroke="${INK}" stroke-width="${lw-2}" transform="rotate(${sx*(S>=3?50:-15)} ${ax} ${ay})"/>` }
+    g+=face(cx,hy,HR,HRY,sc,false);
+    const top=hy-HRY;
+    if(S===2) g+=`<path d="M${cx} ${top+12*sc} q-4 -24 8 -36" stroke="${INK}" stroke-width="4" fill="none"/><path d="M${cx+8} ${top+12*sc-36} q30 -20 46 4 q-24 16 -46 -4z" fill="${SAGE}" stroke="${INK}" stroke-width="4"/>`;
+    if(S===3) for(const [x,y,c] of [[cx-HR*0.25,top+10*sc,PINK],[cx+HR*0.05,top+2*sc,MUS],[cx+HR*0.32,top+10*sc,CREAM]]) g+=`<circle cx="${x}" cy="${y}" r="${11*sc}" fill="${c}" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${4*sc}" fill="${INK}" opacity=".55"/>`;
+    if(S===4){ for(const [x,y,r] of [[70,120,9],[440,140,11]]) g+=star(x,y,r,MUS); g+=`<path d="M60 250 q26 -10 50 0 M402 240 q26 -10 50 0" stroke="${SKY}" stroke-width="6" fill="none" stroke-linecap="round"/>` }
+    return wrap(g) }
+
+  // ---- 空を飛ぶ姿（5〜8）：飛膜を広げて正面から ----
+  const sc=[0,0,0,0,0.88,0.94,0.98,1.03][S-1], cy=292;
+  if(S>=7){ g+=`<circle cx="256" cy="256" r="${S>=8?236:222}" fill="#e3e9f3"/>`;
+    for(const [x,y,r] of [[66,110,12],[450,96,10],[60,330,9],[452,320,12],[150,40,8],[372,40,9]]) g+=star(x,y,r,MUS);
+    if(S>=8) g+=`<path d="M412 66 a40 40 0 1 0 30 62 a32 32 0 1 1 -30 -62z" fill="${MUS}" stroke="${INK}" stroke-width="4"/>`; }
+  else { g+=`<circle cx="256" cy="256" r="222" fill="#e6f0f5"/>`+cloud(96,400,1)+cloud(410,140,0.8) }
+  // 風のすじ
+  for(const [x,y,l] of [[40,230,48],[30,270,36],[440,250,46],[452,290,34]]) g+=`<path d="M${x} ${y} h${l}" stroke="${S>=7?'#b9c6da':SKY}" stroke-width="6" stroke-linecap="round"/>`;
+  // しっぽ（平たく下へ）
+  g+=`<path d="M${cx-24*sc} ${cy+100*sc} C${cx-40*sc} ${cy+170*sc} ${cx-30*sc} ${cy+205*sc} ${cx} ${cy+212*sc} C${cx+30*sc} ${cy+205*sc} ${cx+40*sc} ${cy+170*sc} ${cx+24*sc} ${cy+100*sc}Z" fill="${FUR2}" stroke="${INK}" stroke-width="${lw-1}" stroke-linejoin="round"/><path d="M${cx} ${cy+120*sc} v${70*sc}" stroke="${FUR3}" stroke-width="${7*sc}" stroke-linecap="round"/>`;
+  // マフラー（6：うしろになびく）
+  if(S===6) g+=`<path d="M${cx+30*sc} ${cy-62*sc} C${cx+120*sc} ${cy-80*sc} ${cx+160*sc} ${cy-150*sc} ${cx+215*sc} ${cy-140*sc} L${cx+205*sc} ${cy-112*sc} C${cx+160*sc} ${cy-120*sc} ${cx+120*sc} ${cy-50*sc} ${cx+30*sc} ${cy-38*sc}Z" fill="${RED}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+  // 飛膜（手首と足首を結ぶ四角い“たこ”の形）
+  const W1=176*sc, W2=150*sc, YT=-92*sc, YB=118*sc;
+  const memb=`M${cx-40*sc} ${cy-78*sc} Q${cx-100*sc} ${cy-70*sc} ${cx-W1} ${cy+YT} Q${cx-W1+80*sc} ${cy+10*sc} ${cx-W2} ${cy+YB} Q${cx-70*sc} ${cy+72*sc} ${cx} ${cy+100*sc} Q${cx+70*sc} ${cy+72*sc} ${cx+W2} ${cy+YB} Q${cx+W1-80*sc} ${cy+10*sc} ${cx+W1} ${cy+YT} Q${cx+100*sc} ${cy-70*sc} ${cx+40*sc} ${cy-78*sc}Z`;
+  g+=`<path d="${memb}" fill="${S>=8?'#a49ab0':FUR}" stroke="${INK}" stroke-width="${lw}" stroke-linejoin="round"/>`;
+  g+=`<path d="M${cx-W1+18*sc} ${cy+YT+14*sc} Q${cx-W1+86*sc} ${cy+14*sc} ${cx-W2+12*sc} ${cy+YB-12*sc} M${cx+W1-18*sc} ${cy+YT+14*sc} Q${cx+W1-86*sc} ${cy+14*sc} ${cx+W2-12*sc} ${cy+YB-12*sc}" stroke="${FUR3}" stroke-width="${6*sc}" fill="none" stroke-linecap="round" opacity=".8"/>`;
+  g+=`<ellipse cx="${cx}" cy="${cy+20*sc}" rx="${54*sc}" ry="${74*sc}" fill="${CREAM}" stroke="${FUR2}" stroke-width="3"/>`;
+  if(S>=7) g+=star(cx, cy+18*sc, 20*sc, MUS);
+  for(const [x,y] of [[cx-W1,cy+YT],[cx+W1,cy+YT],[cx-W2,cy+YB],[cx+W2,cy+YB]]) g+=`<path d="M${cx+(x<cx?-40:40)*sc} ${cy+(y<cy?-50:80)*sc} L${x} ${y}" stroke="${FUR2}" stroke-width="${12*sc}" stroke-linecap="round" opacity=".55"/>`;
+  // 手と足（四すみ）
+  for(const [x,y] of [[cx-W1,cy+YT],[cx+W1,cy+YT],[cx-W2,cy+YB],[cx+W2,cy+YB]]) g+=`<circle cx="${x}" cy="${y}" r="${14*sc}" fill="${CREAM}" stroke="${INK}" stroke-width="5"/>`;
+  // 頭
+  const hy=cy-128*sc, HR=96*sc, HRY=82*sc;
+  g+=face(cx,hy,HR,HRY,sc,S>=6);
+  const top=hy-HRY;
+  // 5・6：ゴーグル（おでこ）
+  if(S===5||S===6){ g+=`<path d="M${cx-HR*0.92} ${top+HRY*0.52} Q${cx} ${top+HRY*0.3} ${cx+HR*0.92} ${top+HRY*0.52}" stroke="${CAP}" stroke-width="${10*sc}" fill="none"/>`;
+    for(const sx of [-1,1]) g+=`<circle cx="${cx+sx*HR*0.3}" cy="${top+HRY*0.36}" r="${20*sc}" fill="${SKY}" stroke="${INK}" stroke-width="5"/><circle cx="${cx+sx*HR*0.3-6*sc}" cy="${top+HRY*0.3}" r="${5*sc}" fill="#fff" opacity=".9"/>`; }
+  if(S===6) for(const [x,y,r] of [[cx-HR*1.4,top-10,10]]) g+=star(x,y,r,MUS);
+  if(S>=7){ const n=S>=8?5:3; for(let i=0;i<n;i++){ const k=(i-(n-1)/2)/((n-1)/2||1); g+=star(cx+k*HR*0.55, top+Math.abs(k)*14*sc+2*sc, (i===(n-1)/2?24:16)*sc, MUS); } }
+  if(S>=8) for(const [x,y] of [[cx-W2-30,cy+YB+40],[cx+W2+26,cy+YB+30]]) g+=star(x,y,9,'#fff4c9');
+  return wrap(g);
+}
+function wrap(inner){ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">${inner}</svg>` }
+
+const APP_VER='2026-12-05d（チャレンジ問題から始める形）';
+const KEY='sansu_v1';
+const LESSONS=[]; UNITS.forEach(u=>(u.lessons||[]).forEach((l,i)=>LESSONS.push(Object.assign(l,{unit:u,no:i}))));
+const LMAP=Object.fromEntries(LESSONS.map(l=>[l.id,l]));
+
+function blank(){ return {pts:0, used:[], xp:0, items:{}, mon:{stage:1,name:''}, done:{}, ch:{}, backs:{}, days:{}, miss:{}, cur:null, log:[]} }
+function load(){ try{ return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY))||{}) }catch(e){ return blank() } }
+let S=load();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)) }catch(e){} }
+function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0') }
+const today=()=>ymd(new Date());
+function addDays(s,n){ const d=new Date(s+'T00:00:00'); d.setDate(d.getDate()+n); return ymd(d) }
+function streakBefore(day){ let n=0, d=addDays(day,-1); while(S.days[d] && S.days[d].cleared){ n++; d=addDays(d,-1) } return n }
+function streakNow(){ const t=today(); return (S.days[t]&&S.days[t].cleared) ? streakBefore(t)+1 : streakBefore(t) }
+function days7(){ let n=0; for(let i=0;i<7;i++){ const d=S.days[addDays(today(),-i)]; if(d&&d.cleared) n++ } return n }
+function earned(){ return S.pts+(S.used||[]).reduce((a,u)=>a+u.n,0) }
+
+window.APP={};
+const $=s=>document.querySelector(s);
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])) }
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove('show'),2600) }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } return a }
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const app=$('#app');
+function render(h){ app.innerHTML=h; window.scrollTo(0,0) }
+
+/* ===== 相棒・れんぞくボーナス・アイテム（英検アプリと同じ形）=====
+   ポイント：レッスンを1つクリアするごとに 1pt（はじめてのときだけ）。
+   けいけんち：レッスン1つ＝10。連続日数で倍（3日〜×1.5、7日〜×2、14日〜×3）。 */
+const EVO=[0,10,30,60,100,150,220,300];
+const EVO_NAME=['どんぐり','生まれたて','子ども','成長期','一人前','おしゃれ','かがやく','最終進化'];
+const ITEMS=[[3,'🌰','どんぐり'],[5,'🍓','森のいちご'],[7,'🧣','あかいマフラー'],[10,'🍄','きのこのおうち'],[14,'🏮','ランタン'],[21,'📚','ちいさな本'],[30,'⭐','ほしのかけら'],[45,'🌙','つきのかけら'],[60,'🌈','にじのかけら'],[100,'👑','森のかんむり']];
+const XP_PER=10;
+function mult(n){ return n>=14?3:n>=7?2:n>=3?1.5:1 }
+function xpNow(){ return Math.floor(S.xp||0) }
+function stageOf(n){ let s=1; for(let i=0;i<EVO.length;i++) if(n>=EVO[i]) s=i+1; return s }
+function monName(){ return (S.mon&&S.mon.name)||'' }
+function doneCount(){ return CHALLENGES.filter(c=>chOk(c.id)).length }
+function chOk(id){ const x=S.ch&&S.ch[id]; return !!(x&&(x.st==='self'||x.st==='sim')) }
+function partnerHtml(){
+  const n=xpNow(), s=stageOf(n), nx=EVO[s], prev=EVO[s-1];
+  const pct=nx?Math.round((n-prev)/(nx-prev)*100):100;
+  const title=s===1?'森のどんぐり':esc(monName()||'相棒')+`<span class="muted">（${EVO_NAME[s-1]}）</span>`;
+  const next=nx?(s===1?`あと <b>${nx-n}</b> けいけんちで生まれるよ（何が生まれるかな？）`:`次の進化まで あと <b>${nx-n}</b> けいけんち`):'さいごまで進化した！';
+  const its=ITEMS.filter(x=>S.items&&S.items[x[2]]).map(x=>x[1]).join('');
+  return `<div class="card partner"><div class="pm">${mon(s)}</div><div class="pi"><div class="pt">${title}</div><div>${next}</div><div class="bar"><i style="width:${pct}%"></i></div><div class="muted">けいけんち ${n}／クリアした問題 ${doneCount()}</div>${its?`<div class="items">${its}</div>`:''}</div></div>` }
+function checkEvolution(){ const s=stageOf(xpNow()); S.mon=S.mon||{stage:1,name:''}; if(s>S.mon.stage){ const from=S.mon.stage; S.mon.stage=s; save(); return {from,to:s} } return null }
+function eikenName(){ try{ const e=JSON.parse(localStorage.getItem('eiken5_story_v1')||'null'); return (e&&e.mon&&e.mon.name)||'' }catch(e){ return '' } }
+function evolveView(ev,after){
+  APP._after=after;
+  if(ev.from===1 && !monName()){
+    return render(`<header><h1>どんぐりから生まれた！</h1></header><div class="card clear"><div class="evo">${mon(2)}</div>
+    <div class="hello">森のモモンガが生まれたよ！</div><div>はじめて問題をクリアして、どんぐりからモモンガの赤ちゃんが生まれました。名前をつけてあげてね。</div>
+    <input id="mname" maxlength="10" placeholder="名前（10文字まで）" class="namein"><button class="primary big" onclick="APP.setName()">この名前にする</button></div>`) }
+  render(`<header><h1>進化した！</h1></header><div class="card clear"><div class="evo row" style="justify-content:center"><div style="width:35%;opacity:.6">${mon(ev.from)}</div><div style="font-size:30px">→</div><div style="width:55%">${mon(ev.to)}</div></div>
+  <div class="hello">${esc(monName())} が「${EVO_NAME[ev.to-1]}」に進化した！</div><div>けいけんちが ${EVO[ev.to-1]} をこえたよ。</div>
+  <button class="primary big" onclick="APP._afterGo()">やったね！</button></div>`) }
+APP.setName=function(){ const v=($('#mname').value||'').trim(); if(!v){ toast('名前を入れてね'); return } S.mon.name=v.slice(0,10); save(); toast(v+' がなかまになった！'); (APP._after||home)() };
+APP._afterGo=()=>(APP._after||home)();
+
+function statsHtml(){
+  return `<div class="stats"><div class="stat"><span class="muted">クリアした問題</span><b>${doneCount()}</b><span class="muted">つづけて ${streakNow()} 日</span></div>
+  <div class="stat"><span class="muted">いま つかえる</span><b>${S.pts} pt</b><button class="usepts" ${S.pts>0?'':'disabled'} onclick="APP.usePts()">ポイントをつかう</button><span class="muted" style="display:block">これまでにためた ${earned()} pt</span></div></div>` }
+function streakHtml(){ const n=streakNow(); const m=mult(n); const nextM=n<3?[3,1.5]:n<7?[7,2]:n<14?[14,3]:null; const ni=ITEMS.find(x=>!(S.items&&S.items[x[2]]));
+  return `<div class="card"><div style="font-weight:700">れんぞくボーナス</div>
+  <div class="streak"><b>${n}</b> 日つづけてるよ　<span class="boost">けいけんち ×${m}</span></div>
+  <div class="muted">${nextM?`あと ${nextM[0]-n} 日つづけると けいけんち ×${nextM[1]}`:'さいこうのボーナス中！'}${ni?`／あと ${Math.max(0,ni[0]-n)} 日でアイテム「${ni[1]} ${esc(ni[2])}」`:''}</div>
+  <div class="items big">${ITEMS.map(x=>`<span class="${S.items&&S.items[x[2]]?'have':'not'}">${S.items&&S.items[x[2]]?x[1]:'？'}<small>${x[0]}日</small></span>`).join('')}</div>
+  <div class="muted">ポイントは問題1つクリアで 1pt。1日休むと連続はもどるけど、ポイント・けいけんち・アイテムは消えないよ。</div></div>` }
+
+/* ===== ホーム ===== */
+const CHEERS=['まずは自分で解いてみよう！','まちがえても大丈夫。どこでつまずいたか一緒に調べるよ。','「木」と「間」を分けて数えよう！','考え方がわかれば、自由自在の問題もこわくない！','相棒が進化を待ってるよ！'];
+function home(){
+  const cur=S.cur;
+  let main='';
+  if(cur && cur.mode==='ch' && CMAP[cur.pid]){ const c=CMAP[cur.pid]; main=`<div class="card"><div class="hello">おかえり！</div><div>植木算チャレンジ「${esc(c.tag)}」のとちゅうです。</div><button class="primary big" onclick="APP.resume()">つづきから</button></div>` }
+  else if(cur && cur.mode==='lesson' && LMAP[cur.lid]){ const l=LMAP[cur.lid]; main=`<div class="card"><div class="hello">おかえり！</div><div>説明「${esc(l.title)}」のとちゅうです。</div><button class="primary big" onclick="APP.resume()">つづきから</button><button class="big" onclick="APP.home0()">やめてホームへ</button></div>` }
+  else { const nx=nextCh(); const n=doneCount();
+    main= nx ? `<div class="card"><div class="muted">植木算チャレンジ　${n}／${CHALLENGES.length} クリア</div><div class="hello">問題 ${CHALLENGES.indexOf(nx)+1}「${esc(nx.tag)}」</div>${chDots()}<div class="muted" style="margin-top:6px">まずは自分で解いてみよう。まちがえたら、どこでつまずいたか調べて、必要な説明だけ出てくるよ。</div><button class="primary big" onclick="APP.chStart('${nx.id}')">チャレンジ ▶</button></div>`
+      : `<div class="card clear"><div class="em">🏆</div><div class="hello">植木算チャレンジ ぜんぶクリア！</div>${chDots()}<div>『自由自在』の植木算の問題にチャレンジしよう。こまったら「まとめ」を見てね。</div></div>` }
+  render(`<header><h1>さんすう 文章題の考え方</h1><button class="ghost" onclick="APP.menu()">記録</button></header>
+  <div class="cheer">${esc(rnd(CHEERS))}</div>${main}${partnerHtml()}${statsHtml()}${shelfHtml()}`) }
+APP.home=home;
+APP.home0=function(){ S.cur=null; save(); home() };
+function chDots(){ return `<div class="chdots">${CHALLENGES.map((c,i)=>{ const x=S.ch[c.id]; const m=!x?'':x.st==='self'?'⭐':x.st==='sim'?'✅':'🔁'; return `<span class="${x?x.st:''}" title="${esc(c.tag)}">${m||(i+1)}</span>` }).join('')}</div><div class="muted">⭐ 自分で解けた　✅ 戻って解けた　🔁 もう一度</div>` }
+function shelfHtml(){ let h='<div class="card"><div style="font-weight:700">説明（図で学ぶ）</div><div class="muted">いつでも見られるよ。わからないところを自分で見なおそう。</div>'; let ch='';
+  for(const u of UNITS){ if(u.ch!==ch){ ch=u.ch; h+=`<div class="lvh">${esc(ch)}</div>` }
+    if(!u.ready){ h+=`<div class="shelf dis"><span>🔒</span><span><b>${esc(u.name)}</b> <span class="muted">準備中</span></span></div>`; continue }
+    h+=`<div class="unit"><div class="un">${esc(u.name)} <button class="ghost sm" onclick="APP.summary('${u.id}')">📋 まとめ</button></div>`;
+    for(const l of u.lessons){ const done=!!S.done[l.id];
+      h+=`<button class="shelf ${done?'done':''}" onclick="APP.start('${l.id}')"><span>${done?'✅':'📖'}</span><span><b>${l.no}. ${esc(l.title)}</b><br><span class="muted">${esc(l.sub)}</span></span></button>` }
+    h+='</div>' }
+  return h+'</div>' }
+APP.summary=function(uid){ const u=UNITS.find(x=>x.id===uid);
+  render(`<header><button class="ghost" onclick="APP.home()">← もどる</button><h1>${esc(u.name)}のまとめ</h1></header>${summaryHtml()}<button class="big" onclick="APP.home()">もどる</button>`) };
+
+/* ===== レッスン ===== */
+let C=null; // いまのカードの状態（画面の中だけ）
+APP.start=function(lid){ S.cur={mode:'lesson', lid, ci:0}; save(); show() };
+APP.resume=function(){ if(S.cur&&S.cur.mode==='ch'&&S.cur.phase!=='back') return showCh(); show() };
+APP.pause=function(){ save(); home() };
+function backTop(){ const cur=S.cur, b=BACKS[cur.key]; return `<header><button class="ghost" onclick="APP.pause()">⏸</button><h1>🔎 ここを確認しよう</h1><span class="muted">${cur.bi+1}/${b.cards.length}</span></header><div class="backtag">「${esc(b.name)}」の説明</div>` }
+function lessonTop(l,ci){ const n=l.cards.length;
+  return `<header><button class="ghost" onclick="APP.pause()">⏸</button><h1>${l.no}. ${esc(l.title)}</h1><span class="muted">${ci+1}/${n}</span></header><div class="bar thin"><i style="width:${Math.round((ci)/n*100)}%"></i></div>` }
+function show(){ try{ show0() }catch(e){ console.error(e); S.cur=null; save(); render(`<div class="card"><div class="hello">ごめんね、うまく表示できなかったよ</div><button class="primary big" onclick="APP.home()">ホームへ</button></div>`) } }
+function show0(){ const cur=S.cur; let cards, idx, top;
+  if(cur.mode==='ch'){ const b=BACKS[cur.key]; cards=b.cards.map(backCard); idx=cur.bi; if(idx>=cards.length){ cur.phase='guide'; cur.retry=true; save(); return showCh() } top=backTop() }
+  else { const l=LMAP[cur.lid]; cards=l.cards; idx=cur.ci; if(idx>=cards.length) return finish(l); top=lessonTop(l,idx) }
+  const c=cards[idx]; C={c, tries:0, tc:{tree:0,gap:0}, gi:0, fi:0, cut:0, opts:c.opts?shuffle(c.opts):null};
+  if(c.t==='guide') C.gopts=c.steps.map(s=>s.opts?(s.opts===PATTERNS?s.opts.slice():shuffle(s.opts)):null);
+  let b='';
+  const fig=c.fig?`<div class="figbox">${c.fig()}</div>`:'';
+  if(c.t==='say') b=`<div class="card"><div class="txt">${c.txt}</div>${fig}</div>${nextBtn()}`;
+  else if(c.t==='rule') b=`<div class="card"><div class="rulebox">📌 ${c.box}</div>${c.txt?`<div class="txt">${c.txt}</div>`:''}${fig}</div>${nextBtn()}`;
+  else if(c.t==='tap') b=`<div class="card"><div class="txt">${c.txt}</div>${fig}<div class="cnt">数えた数：<b id="cnt">0</b></div><div id="fb"></div></div><div id="nx"></div><button class="ghost" onclick="APP.retap()">もう一度数える</button>`;
+  else if(c.t==='cut') b=`<div class="card"><div class="txt">${c.txt}</div><div class="figbox" id="cutfig">${cutFig(c.total,c.unit,0)}</div><button class="primary big" id="cutbtn" onclick="APP.cut()">✂ ${c.unit}m 区切る</button><div id="fb"></div></div><div id="nx"></div>`;
+  else if(c.t==='flip') b=`<div class="card"><div class="txt">${c.txt}</div><div class="figbox" id="flipfig">${c.figs[0]()}</div><button class="primary big" id="flipbtn" onclick="APP.flip()">${c.btns[0]}</button><div id="fb"></div></div><div id="nx"></div>`;
+  else if(c.t==='q') b=`<div class="card"><div class="qtxt">${c.q}</div>${fig}${ansUI('q0',c,C.opts)}<div id="fb"></div></div><div id="nx"></div>`;
+  else if(c.t==='guide') b=`<div class="card prob"><div class="ptag">問題</div><div class="qtxt">${c.prob}</div>${fig}</div><div id="gsteps"></div><div id="nx"></div>`;
+  const last=idx===cards.length-1 && cur.mode==='ch';
+  render(top+b); if(last) APP._lastLabel='問題にもどる ▶'; else APP._lastLabel=null;
+  if(c.t==='guide') guideStep();
+  const inp=document.querySelector('.numin'); if(inp && c.t==='q') {/* 自動でキーボードを出さない */}
+}
+function nextBtn(label){ return `<button class="primary big" onclick="APP.next()">${label||APP._lastLabel||'つぎへ ▶'}</button>` }
+APP.next=function(){ if(S.cur.mode==='ch') S.cur.bi++; else S.cur.ci++; save(); show() };
+function ansUI(id,q,opts){
+  if(q.kind==='choice') return `<div class="opts" id="${id}">${opts.map((o,i)=>`<button data-o="${esc(o)}" onclick="APP.pick(this,'${id}')">${esc(o)}</button>`).join('')}</div>`;
+  return `<div class="numrow" id="${id}"><input class="numin" type="number" inputmode="numeric" placeholder="?" onkeydown="if(event.key==='Enter')APP.num('${id}')"><span class="unit">${esc(q.unit||'')}</span><button class="primary" onclick="APP.num('${id}')">こたえる</button></div>` }
+
+/* --- 答えの判定（q と guide の両方） --- */
+function curQ(){ return C.c.t==='guide' ? C.c.steps[C.gi] : C.c }
+APP.pick=function(btn,id){ if(C.locked) return; judge(btn.dataset.o===String(curQ().ans), btn, id) };
+APP.num=function(id){ if(C.locked) return; const el=document.querySelector('#'+id+' .numin'); const v=String(el.value||'').trim(); if(v===''){ toast('数を入れてね'); return }
+  judge(Number(v)===Number(curQ().ans), el, id) };
+function judge(ok, el, id){ const q=curQ(), fbId=C.c.t==='guide'?'gfb'+C.gi:'fb', fb=$('#'+fbId);
+  logA((S.cur.lid||S.cur.key)+(C.c.t==='guide'?'#'+C.gi:''), ok);
+  if(ok){ C.locked=true; markOk(el,id); fb.innerHTML=`<div class="verdict ok">⭕ せいかい！</div>`+(C.c.t==='guide'?(q.ok?`<div class="okline">${q.ok}</div>`:''):expHtml(q)); afterOk(); return }
+  C.tries++; save();
+  if(el.tagName==='BUTTON'){ el.classList.add('ng'); el.disabled=true } else { el.classList.add('ngi'); el.value='' }
+  if(C.tries===1){ fb.innerHTML=`<div class="verdict ng">おしい！ もう一度</div>${q.hint?`<div class="hint">💡 ${q.hint}</div>`:''}` }
+  else { C.locked=true; lockUI(id);
+    fb.innerHTML=`<div class="verdict ng">答えは ${esc(String(q.ans))}${q.kind==='num'?esc(q.unit||''):''}</div>`+(C.c.t==='guide'?(q.ok?`<div class="okline">${q.ok}</div>`:''):expHtml(q));
+    afterOk() } }
+function expHtml(q){ return (q.exp?`<div class="exp">${q.exp}</div>`:'')+(q.expFig?`<div class="figbox">${q.expFig()}</div>`:'') }
+function markOk(el,id){ if(el.tagName==='BUTTON') el.classList.add('ok'); else el.classList.add('oki'); lockUI(id) }
+function lockUI(id){ document.querySelectorAll('#'+id+' button, #'+id+' input').forEach(b=>b.disabled=true) }
+function afterOk(){ if(C.c.t==='guide'){ C.gi++; C.tries=0; C.locked=false; return guideStep() } $('#nx').innerHTML=nextBtn() }
+
+/* --- 手順にそって解く --- */
+function guideStep(){ const c=C.c, box=$('#gsteps');
+  if(C.gi>=c.steps.length){ box.insertAdjacentHTML('beforeend',`<div class="card done"><div class="hello">${c.exp}</div><div class="muted">順番どおりに解けたね！</div></div>`); $('#nx').innerHTML=nextBtn(); return }
+  const s=c.steps[C.gi], id='g'+C.gi;
+  box.insertAdjacentHTML('beforeend',`<div class="card gstep"><div class="gq">${s.q}</div>${ansUI(id,s,C.gopts[C.gi])}<div id="gfb${C.gi}"></div></div>`);
+  setTimeout(()=>{ const el=document.getElementById(id); if(el && C.gi>0) el.scrollIntoView({behavior:'smooth',block:'center'}) },50) }
+
+/* --- タップして数える --- */
+APP.tap=function(el){ if(!C||C.c.t!=='tap') return; const k=el.dataset.k; if(k!==C.c.k){ toast(C.c.k==='tree'?'木をタップしてね':'間（下のかっこ）をタップしてね'); return }
+  if(el.dataset.n) return; const n=++C.tc[k]; el.dataset.n=n;
+  const t=document.createElementNS('http://www.w3.org/2000/svg','text'); t.setAttribute('x',el.dataset.x); t.setAttribute('y',Number(el.dataset.y)+5); t.setAttribute('text-anchor','middle'); t.setAttribute('font-size','14'); t.setAttribute('font-weight','800'); t.setAttribute('class','tapn'+(k==='gap'?' g':'')); t.textContent=n;
+  (el.tagName==='g'?el:el.parentNode).appendChild(t); el.classList.add('tapped'); $('#cnt').textContent=n;
+  if(n===C.c.ans){ $('#fb').innerHTML=`<div class="verdict ok">⭕ ${C.c.done}</div>`; $('#nx').innerHTML=nextBtn() } };
+APP.retap=function(){ show() };
+
+/* --- 区切る --- */
+APP.cut=function(){ const c=C.c, n=c.total/c.unit; if(C.cut>=n) return; C.cut++;
+  $('#cutfig').innerHTML=cutFig(c.total,c.unit,C.cut);
+  $('#fb').innerHTML=`<div class="okline">${c.unit}m × ${C.cut} ＝ ${c.unit*C.cut}m</div>`;
+  if(C.cut===n){ $('#cutbtn').disabled=true; $('#fb').innerHTML+=`<div class="verdict ok">${c.total}m で、ちょうど <b>${n}つ</b> に区切れた！</div>`; $('#nx').innerHTML=nextBtn() } };
+
+/* --- 図を切りかえる --- */
+APP.flip=function(){ const c=C.c; C.fi=1-C.fi; $('#flipfig').innerHTML=c.figs[C.fi](); $('#flipbtn').textContent=c.btns[C.fi];
+  if(C.fi===1 && !C.flipped){ C.flipped=true; $('#fb').innerHTML=`<div class="exp">${c.after}</div>`; $('#nx').innerHTML=nextBtn() } };
+
+function logA(k,ok){ S.log.push([today(),k,ok?1:0]); if(S.log.length>2000) S.log=S.log.slice(-2000) }
+
+/* ===== 説明を読み終えた ===== */
+function finish(l){ S.done[l.id]=today(); S.cur=null; save();
+  render(`<header><h1>読み終えたよ</h1></header><div class="card clear"><div class="em">📖</div><div class="hello">「${esc(l.title)}」の説明を読み終えたよ</div><div class="muted">ポイントはチャレンジ問題をクリアするともらえるよ。</div>
+  ${nextCh()?`<button class="primary big" onclick="APP.chStart('${nextCh().id}')">チャレンジ問題へ ▶</button>`:''}<button class="big" onclick="APP.home()">ホームへ</button></div>`) }
+
+/* ===== ごほうび（問題1つクリアごと）===== */
+function reward(){ const t=today(); const before=streakBefore(t); const wasCleared=!!(S.days[t]&&S.days[t].cleared); const n=before+1, m=mult(n);
+  S.days[t]=Object.assign(S.days[t]||{}, {cleared:true}); S.days[t].n=(S.days[t].n||0)+1;
+  S.pts+=1; const xp=XP_PER*m; S.xp=(S.xp||0)+xp; let item=null;
+  if(!wasCleared){ const it=ITEMS.find(x=>x[0]===n && !(S.items&&S.items[x[2]])); if(it){ S.items[it[2]]=t; item=it } }
+  save(); return {xp, m, n, item} }
+
+/* ===== ポイントをつかう ===== */
+APP.usePts=function(msg){
+  render(`<header><button class="ghost" onclick="APP.home()">← もどる</button><h1>ポイントをつかう</h1></header>
+  <div class="card"><div class="hello">いくら引き出す？</div><div class="muted">いま ${S.pts} pt あります。</div>
+  <div class="row" style="margin-top:10px"><input id="ptn" class="ptin" type="number" inputmode="numeric" min="1" max="${S.pts}" placeholder="0"><b style="font-size:20px">pt</b></div>
+  ${msg?`<div class="verdict ng" style="font-size:15px;margin-top:6px">${esc(msg)}</div>`:''}
+  <div class="links" style="margin-top:12px"><button class="primary" onclick="APP.ptsOk()">引き出す</button><button onclick="APP.home()">やめる</button></div></div>${usedHtml()}`) };
+APP.ptsOk=function(){ const n=Math.floor(Number(String(($('#ptn')||{}).value||'').replace(/[^0-9]/g,'')));
+  if(!n||n<1) return APP.usePts('1以上の数を入れてね'); if(n>S.pts) return APP.usePts(`${S.pts} pt までしか引き出せないよ`);
+  render(`<header><h1>ポイントをつかう</h1></header><div class="card"><div class="hello">${n} pt 引き出します</div><div>のこりは ${S.pts} pt → <b>${S.pts-n} pt</b> になります。いい？</div>
+  <div class="links" style="margin-top:12px"><button class="primary" onclick="APP.ptsDo(${n})">引き出す</button><button onclick="APP.usePts()">もどる</button></div></div>`) };
+APP.ptsDo=function(n){ n=Math.floor(n); if(!(n>=1&&n<=S.pts)) return APP.usePts(); S.pts-=n; S.used=S.used||[]; S.used.push({d:today(),n,left:S.pts}); if(S.used.length>100) S.used=S.used.slice(-100); save();
+  render(`<header><h1>ポイントをつかう</h1></header><div class="card clear"><div class="em">🎁</div><div class="hello">${n} pt 引き出しました</div><div class="muted">のこり ${S.pts} pt</div><button class="primary big" onclick="APP.home()">もどる</button></div>`) };
+function usedHtml(){ const u=(S.used||[]).slice(-5).reverse(); if(!u.length) return '';
+  return `<div class="card"><div style="font-weight:700">これまでに使ったポイント</div><ul class="list">${u.map(x=>`<li>${esc(x.d.slice(5).replace('-','/'))}　${x.n} pt（のこり ${x.left} pt）</li>`).join('')}</ul></div>` }
+
+/* ===== 記録 ===== */
+APP.menu=function(){
+  render(`<header><button class="ghost" onclick="APP.home()">← もどる</button><h1>記録</h1></header>${statsHtml()}${streakHtml()}
+  <div class="card"><div style="font-weight:700">記録を作る</div><div class="muted">コピーしてLINEなどで送ってね。</div><textarea id="rec" readonly>${esc(recordText())}</textarea><button class="primary" onclick="APP.copy()">コピー</button></div>
+  ${usedHtml()}
+  <div class="card"><div class="muted">バージョン：${esc(APP_VER)}</div><div class="muted" style="margin-top:6px">問題と図はこのアプリのオリジナルです。単元の順番は『自由自在』の目次を参考にしています。</div></div>
+  <div class="card"><div style="font-weight:700">別の端末に記録を移す</div><div class="muted">送った文章をそのまま貼って「読み込む」（SAN: の部分だけ読み取ります）。</div><textarea id="imp" placeholder="ここに貼る"></textarea><button onclick="APP.imp()">読み込む</button></div>`) };
+function recordText(){ const L=[]; L.push('【さんすう 文章題の考え方の記録】'+today());
+  L.push('直近7日の取り組み：'+days7()+'日／つづけて：'+streakNow()+'日／いま つかえるポイント：'+S.pts+'pt（これまでにためた '+earned()+'pt）');
+  const uu=(S.used||[]).slice(-5); if(uu.length) L.push('使ったポイント：'+uu.map(x=>x.d.slice(5)+' '+x.n+'pt').join('、'));
+  L.push('植木算チャレンジ：'+doneCount()+'／'+CHALLENGES.length+'（'+CHALLENGES.map((c,i)=>{ const x=S.ch[c.id]; return (i+1)+c.tag+(x?(x.st==='self'?'⭐自力':x.st==='sim'?'✅戻って':'🔁もう一度'):'－') }).join('、')+'）');
+  const bk=Object.entries(S.backs||{}).sort((a,b)=>b[1]-a[1]).map(([k,n])=>BACKS[k].name+'（'+n+'回）'); L.push('つまずいて戻った説明：'+(bk.join('、')||'なし'));
+  L.push('けいけんち：'+xpNow()+'／アイテム：'+(ITEMS.filter(x=>S.items&&S.items[x[2]]).map(x=>x[1]).join('')||'なし')+'／相棒：'+(monName()||'まだどんぐり')+'（'+EVO_NAME[stageOf(xpNow())-1]+'）');
+  const last=[]; for(let i=6;i>=0;i--){ const d=addDays(today(),-i), x=S.days[d]; last.push(d.slice(5)+' '+(x&&x.cleared?(x.n||1)+'問':'－')) } L.push('7日間：'+last.join(' / '));
+  L.push(''); L.push('記録の控え：SAN:'+btoa(unescape(encodeURIComponent(JSON.stringify(Object.assign({},S,{log:S.log.slice(-500)}))))));
+  return L.join('\n') }
+APP.copy=function(){ const t=$('#rec'); t.select(); try{ navigator.clipboard.writeText(t.value).then(()=>toast('コピーしました'),()=>{ document.execCommand('copy'); toast('コピーしました') }) }catch(e){ document.execCommand('copy'); toast('コピーしました') } };
+APP.imp=function(){ const v=($('#imp').value||''); const m=v.match(/SAN:([A-Za-z0-9+/=]+)/); if(!m){ toast('SAN: が見つかりません'); return }
+  try{ const o=JSON.parse(decodeURIComponent(escape(atob(m[1])))); S=Object.assign(blank(),o); save(); toast('読み込みました'); home() }catch(e){ toast('読み込めませんでした') } };
+
+
+
+/* ===== チャレンジ問題の流れ =====
+   try（自分で解く）→ まちがえ／わからない → guide（手順に分けて解き直す）
+   → 手順でまちがえ → back（その部分の説明カード）→ guide にもどって同じ手順をもう一度
+   → 全部の手順ができたら sim（数を変えた似た問題）→ 正解でクリア */
+const CMAP=Object.fromEntries(CHALLENGES.map(c=>[c.id,c]));
+function nextCh(){ return CHALLENGES.find(c=>!S.ch[c.id]) || CHALLENGES.find(c=>S.ch[c.id].st==='fail') || null }
+APP.chStart=function(pid){ S.cur={mode:'ch', pid, phase:'try', gi:0, gdone:[], tried:{}}; save(); showCh() };
+function chTop(c){ const i=CHALLENGES.indexOf(c)+1; return `<header><button class="ghost" onclick="APP.pause()">⏸</button><h1>植木算チャレンジ ${i}/${CHALLENGES.length}</h1></header>` }
+function probCard(c){ return `<div class="card prob"><div class="ptag">問題 ${CHALLENGES.indexOf(c)+1}　${esc(c.tag)}</div><div class="qtxt">${c.q}</div></div>` }
+function numIn(fn,unit){ return `<div class="numrow"><input id="chin" class="numin" type="number" inputmode="numeric" placeholder="?" onkeydown="if(event.key==='Enter')APP.${fn}()"><span class="unit">${esc(unit||'')}</span><button class="primary" onclick="APP.${fn}()">こたえる</button></div>` }
+function readIn(){ const el=$('#chin'); const v=String((el&&el.value)||'').trim(); if(v===''){ toast('数を入れてね'); return null } return Number(v) }
+
+function showCh(){ try{ showCh0() }catch(e){ console.error(e); S.cur=null; save(); render(`<div class="card"><div class="hello">ごめんね、うまく表示できなかったよ</div><button class="primary big" onclick="APP.home()">ホームへ</button></div>`) } }
+function showCh0(){ const cur=S.cur, c=CMAP[cur.pid];
+  if(cur.phase==='back') return show();
+  if(cur.phase==='try') return render(chTop(c)+probCard(c)+`<div class="card"><div class="gq">答えは？</div>${numIn('chTry',c.unit)}<button class="unk" onclick="APP.chUnk()">わからない（手順に分けて考える）</button><div id="fb"></div></div>`);
+  if(cur.phase==='sim'){ const s=c.sim; return render(chTop(c)+`<div class="card"><div class="okline">✓ もとの問題は解けたね（答え ${c.ans}${esc(c.unit)}）</div></div><div class="card prob"><div class="ptag">似た問題でたしかめよう</div><div class="qtxt">${s.q}</div></div><div class="card">${numIn('simTry',s.unit)}<div id="fb"></div></div>`) }
+  // guide / solved
+  let h=chTop(c)+probCard(c);
+  if(cur.wrong!==undefined && cur.gi===0 && !cur.gdone.length) h+=`<div class="card note">${cur.wrong===null?'わからないときは、手順に分けて考えよう。':`おしい！（あなたの答え：${esc(String(cur.wrong))}${esc(c.unit)}）`}<br><b>手順に分けて、どこでつまずいたか調べよう。</b></div>`;
+  h+=cur.gdone.map((d,i)=>`<div class="card gstep ${d.miss?'miss':'ok'}"><div class="gq">${c.steps[i].q}</div><div class="okline">${d.miss?'🔎':'✓'} ${d.ok}</div></div>`).join('');
+  if(cur.gi<c.steps.length){ const st=c.steps[cur.gi];
+    h+=`<div class="card gstep now">${cur.retry?`<div class="muted">説明を見たね。もう一度考えてみよう。</div>`:''}<div class="gq">${st.q}</div>`+
+      (st.kind==='choice'?`<div class="opts">${st.opts.map(o=>`<button data-o="${esc(o)}" onclick="APP.stepPick(this)">${esc(o)}</button>`).join('')}</div>`:numIn('stepNum',st.unit))+`<div id="fb"></div></div>`;
+    render(h); if(cur.gi>0) setTimeout(()=>{ const el=document.querySelector('.gstep.now'); if(el) el.scrollIntoView({block:'center'}) },30); return }
+  h+=`<div class="card done"><div class="hello">答え ${c.ans}${esc(c.unit)}</div><div class="exp">${c.exp}</div></div><button class="primary big" onclick="APP.toSim()">似た問題でたしかめる ▶</button>`;
+  render(h); setTimeout(()=>{ const el=document.querySelector('.card.done'); if(el) el.scrollIntoView({block:'center'}) },30) }
+
+APP.chTry=function(){ const v=readIn(); if(v===null) return; const cur=S.cur, c=CMAP[cur.pid]; logA(c.id+'#try', v===c.ans);
+  if(v===c.ans) return chClear('self'); cur.wrong=v; cur.phase='guide'; save(); showCh() };
+APP.chUnk=function(){ const cur=S.cur; logA(cur.pid+'#try',false); cur.wrong=null; cur.phase='guide'; save(); showCh() };
+APP.stepNum=function(){ const v=readIn(); if(v===null) return; stepCheck(v===CMAP[S.cur.pid].steps[S.cur.gi].ans) };
+APP.stepPick=function(btn){ const ok=btn.dataset.o===String(CMAP[S.cur.pid].steps[S.cur.gi].ans); if(!ok){ btn.classList.add('ng'); btn.disabled=true } stepCheck(ok) };
+function stepCheck(ok){ const cur=S.cur, c=CMAP[cur.pid], st=c.steps[cur.gi], fb=$('#fb'); logA(c.id+'#'+cur.gi, ok);
+  if(ok){ cur.gdone.push({ok:st.ok, miss:!!(cur.retry||cur.smiss)}); cur.gi++; cur.retry=false; cur.smiss=false; save(); return showCh() }
+  if(st.back && !cur.tried[cur.gi]){ cur.tried[cur.gi]=true; save();
+    fb.innerHTML=`<div class="verdict ng">ここでつまずいたみたい</div><div class="hint">🔎「${esc(BACKS[st.back].name)}」の説明を見てから、もう一度考えよう。</div><button class="primary big" onclick="APP.goBack()">説明を見る ▶</button>`; lockStep(); return }
+  if(!cur.smiss && !cur.retry && st.hint){ cur.smiss=true; save(); fb.innerHTML=`<div class="verdict ng">おしい！ もう一度</div><div class="hint">💡 ${st.hint}</div>`; const i=$('#chin'); if(i) i.value=''; return }
+  // 2回目：答えを見せて次の手順へ
+  cur.gdone.push({ok:st.ok, miss:true}); cur.gi++; cur.retry=false; cur.smiss=false; save();
+  fb.innerHTML=`<div class="verdict ng">答えは ${esc(String(st.ans))}${st.kind==='num'?esc(st.unit||''):''}</div><div class="okline">${st.ok}</div><button class="primary big" onclick="APP.resume()">つぎの手順へ ▶</button>`; lockStep() }
+function lockStep(){ document.querySelectorAll('.gstep.now button:not(.primary.big), .gstep.now input').forEach(b=>b.disabled=true) }
+APP.goBack=function(){ const cur=S.cur, st=CMAP[cur.pid].steps[cur.gi]; S.backs[st.back]=(S.backs[st.back]||0)+1; cur.phase='back'; cur.key=st.back; cur.bi=0; save(); show() };
+APP.toSim=function(){ S.cur.phase='sim'; S.cur.stries=0; save(); showCh() };
+APP.simTry=function(){ const v=readIn(); if(v===null) return; const cur=S.cur, c=CMAP[cur.pid], s=c.sim, fb=$('#fb'); logA(c.id+'#sim', v===s.ans);
+  if(v===s.ans) return chClear('sim');
+  cur.stries=(cur.stries||0)+1; save();
+  if(cur.stries===1){ fb.innerHTML=`<div class="verdict ng">おしい！ もう一度</div><div class="hint">💡 ${s.hint}</div>`; $('#chin').value=''; return }
+  if(!chOk(c.id)) S.ch[c.id]={st:'fail', d:today()}; S.cur=null; save();
+  fb.innerHTML=`<div class="verdict ng">答えは ${s.ans}${esc(s.unit)}</div><div class="exp">${s.exp}</div><div class="muted" style="margin-top:6px">🔁 この問題は、あとでもう一度出すね。</div><button class="primary big" onclick="APP.home()">ホームへ</button>`;
+  document.querySelectorAll('.numrow input, .numrow button').forEach(b=>b.disabled=true) };
+
+function chClear(st){ const c=CMAP[S.cur.pid]; const was=chOk(c.id); let rw=null;
+  if(!was){ S.ch[c.id]={st, d:today()}; rw=reward() } else if(st==='self') S.ch[c.id].st='self';
+  S.cur=null; save();
+  const nx=nextCh(); const ev=checkEvolution();
+  const html=`<header><h1>クリア！</h1></header><div class="card clear"><div class="em">${st==='self'?'⭐':'✅'}</div><div class="hello">${st==='self'?'自分で解けた！':'似た問題も正解！'}</div>
+   ${st==='self'?`<div class="exp" style="text-align:left">${c.exp}</div>`:`<div class="muted">つまずいたところを直して、解けるようになったね。</div>`}
+   ${rw?`<div class="gain">+1 pt</div><div>けいけんち +${rw.xp}${rw.m>1?`（れんぞく${rw.n}日ボーナス ×${rw.m}）`:''}</div>`:''}
+   ${rw&&rw.item?`<div class="gotitem">🎁 アイテム「${rw.item[1]} ${esc(rw.item[2])}」をもらった！（${rw.n}日れんぞく）</div>`:''}
+   ${nx?`<button class="primary big" onclick="APP.chStart('${nx.id}')">つぎの問題へ ▶</button>`:`<div style="margin-top:10px">🏆 植木算チャレンジ ぜんぶクリア！<br>『自由自在』の問題にチャレンジしよう。</div><button class="primary big" onclick="APP.summary('ueki')">📋 まとめを見る</button>`}
+   <button class="big" onclick="APP.home()">ホームへ</button></div>
+   <div class="card"><div style="font-weight:700">いま つかえる ${S.pts} pt</div><button class="usepts" ${S.pts>0?'':'disabled'} onclick="APP.usePts()">ポイントをつかう</button><div class="muted">これまでにためた ${earned()} pt</div></div>`;
+  if(ev){ APP._clearHtml=html; return evolveView(ev,()=>render(APP._clearHtml)) }
+  render(html) }
+
+home();
+if('serviceWorker' in navigator && (location.hostname.endsWith('github.io') || location.hostname==='localhost')){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}) }) }
+</script></body></html>
